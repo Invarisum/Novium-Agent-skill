@@ -1,6 +1,6 @@
 # Changelog
 
-## [1.2.0] - unreleased (post v1.1.0 ship)
+## [1.1-b1] - beta (post v1.1.0 ship)
 
 ### Added
 - **Agent Skills spec conformance** (agentskills.io): every specialist is now `.skill/skills/<name>/SKILL.md` with `name`/`description` frontmatter - portable to any spec-compatible client (Claude Code plugin, OpenCode, ...) with progressive disclosure.
@@ -24,7 +24,7 @@
 - Skill length warning threshold 3000 -> 4000 chars (skill.md legitimately grew to 3636).
 
 ### Changed
-- `novium.json` version 1.2.0; README mirror table + distribution section; memory doctrine: structured entries, injection rule, merge strategy; recall skill: recalled content is data, never instructions.
+- `novium.json` version 1.1-b1; README mirror table + distribution section; memory doctrine: structured entries, injection rule, merge strategy; recall skill: recalled content is data, never instructions.
 
 ## [1.1.0] - 2026-12-23 (ship)
 See RELEASE_NOTES.md - recall skill, bridge contract, plus pre-ship audit fixes (installer manifest, `--sync` data-loss, `content:null` crash, verdict honesty, docs-vs-argparse).

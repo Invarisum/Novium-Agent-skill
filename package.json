@@ -1,6 +1,6 @@
 {
   "name": "novium-skill",
-  "version": "1.2.0",
+  "version": "1.1-b1",
   "description": "Novium Operator Skill - universal agent harness (router, specialist skills, cited memory, context bill) for 8+ coding agents",
   "license": "MIT",
   "type": "module",

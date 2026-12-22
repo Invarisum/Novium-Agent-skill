@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "Novium Operator Skill system - route-first operator skill, 11 specialist skills, cited memory, A/B harness",
-    "version": "1.2.0"
+    "version": "1.1-b1"
   },
   "plugins": [
     {
