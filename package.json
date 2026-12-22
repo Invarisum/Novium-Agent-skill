@@ -1,0 +1,47 @@
+{
+  "name": "novium-skill",
+  "version": "1.2.0",
+  "description": "Novium Operator Skill - universal agent harness (router, specialist skills, cited memory, context bill) for 8+ coding agents",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "novium-skill": "./bin/install.mjs"
+  },
+  "scripts": {
+    "test": "python .skill/skill_harness.py --self-test && python .skill/skill_harness.py --provider mock && python .skill/bin/test-route-score.py && python bin/test-repo.py",
+    "sync": "python .skill/skill_harness.py --sync --detect"
+  },
+  "files": [
+    "bin",
+    ".skill",
+    ".claude-plugin",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "GEMINI.md",
+    ".clinerules",
+    ".cursor",
+    ".windsurf",
+    ".opencode",
+    "novium.json",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "RELEASE_NOTES.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Invarisum/Novium-Agent-skill.git"
+  },
+  "keywords": [
+    "agent",
+    "skills",
+    "ai",
+    "coding-agent",
+    "router",
+    "memory",
+    "agent-skills"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
+}

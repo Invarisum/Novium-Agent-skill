@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Compile
+        run: >-
+          python -m py_compile .skill/skill_harness.py .skill/bin/route-score.py
+          .skill/bin/test-route-score.py bin/install-hooks.py bin/test-repo.py
+
+      - name: Harness self-test
+        run: python .skill/skill_harness.py --self-test
+
+      - name: Mock A/B suite (exit-code gate)
+        run: python .skill/skill_harness.py --provider mock
+
+      - name: Strict gate (operator)
+        run: python .skill/skill_harness.py --provider mock --gate operator
+
+      - name: Router golden tests
+        run: python .skill/bin/test-route-score.py
+
+      - name: Repo tests (spec conformance, secrets, installers)
+        run: python bin/test-repo.py
+
+      - name: Mirror freshness (sync must be a no-op)
+        run: |
+          python .skill/skill_harness.py --sync --detect
+          git diff --exit-code
+
+      - name: JSON lint
+        run: >-
+          python -c "import json; [json.load(open(f, encoding='utf-8')) for f in
+          ['novium.json', '.skill/agent-map.json', '.claude-plugin/marketplace.json',
+          '.claude-plugin/plugin.json', 'package.json']]"

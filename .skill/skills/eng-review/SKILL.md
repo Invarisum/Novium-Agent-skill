@@ -1,3 +1,8 @@
+---
+name: eng-review
+description: Eng-manager review - lock architecture, data flow, edge cases, trust boundaries, test coverage; make the idea buildable, not smaller. The required gate before building. Use for architecture and design questions ("does this design make sense", "lock the plan").
+---
+
 # NOVIUM ENG REVIEW SKILL v1.0
 
 ## ROLE

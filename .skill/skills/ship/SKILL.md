@@ -1,3 +1,8 @@
+---
+name: ship
+description: Release engineer - sync main, run tests, audit docs and coverage, push, open a PR whose body carries its own evidence. Never merges or deploys by hand. Use to land work ("ship it", "create PR", "let's land this").
+---
+
 # NOVIUM SHIP SKILL v1.0
 
 ## ROLE

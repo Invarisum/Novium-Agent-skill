@@ -1,3 +1,8 @@
+---
+name: context-restore
+description: Resume from saved context across agent/session handoffs - reconstruct task, next step, and blockers from last-save.json and decisions.md without re-asking what was decided. Use on "where was I" or "resume".
+---
+
 # NOVIUM CONTEXT-RESTORE SKILL v1.0
 
 ## ROLE

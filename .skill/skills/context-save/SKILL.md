@@ -1,3 +1,8 @@
+---
+name: context-save
+description: Save working context (branch, commit SHA, uncommitted files, task, next step, blockers) to .novium/context/last-save.json and a dated memory entry so any session can resume. One command, no follow-up questions. Use on "save progress" or "checkpoint".
+---
+
 # NOVIUM CONTEXT-SAVE SKILL v1.0
 
 ## ROLE

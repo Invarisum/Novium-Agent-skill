@@ -1,3 +1,8 @@
+---
+name: review
+description: Staff-engineer code review - find production bugs that pass CI, auto-fix the obvious, flag the rest, second-model review over 200 lines. Use before landing a diff or PR ("look at my changes", "pre-landing review").
+---
+
 # NOVIUM REVIEW SKILL v1.0
 
 ## ROLE

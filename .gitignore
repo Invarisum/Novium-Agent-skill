@@ -42,3 +42,7 @@ desktop.ini
 # compiled engram substrate (derived from .novium/memory - auto-refreshed by recall)
 .novium/engrams/
 .novium/memory/rewards.jsonl
+
+# transient session state + machine-local build config
+.novium/context/
+.novium-cdeps.json

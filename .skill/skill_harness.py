@@ -145,7 +145,7 @@ def validate_skill(skill_text: str) -> list:
         issues.append(("info", "no input-required protocol"))
     if "⚠" not in skill_text:
         issues.append(("info", "no error protocol"))
-    if len(skill_text) > 3000:
+    if len(skill_text) > 4000:
         issues.append(("warning", f"skill is {len(skill_text)} chars — consider trimming"))
     return issues
 
@@ -343,6 +343,44 @@ def check_handles_errors(resp, test, cfg):
     handled = re.search(r"\btry\b|\bexcept\b|\braise\b|\bfail(ed)?\b|\berror\b|\bexit\b", resp, re.I)
     return CheckResult("handles_errors", bool(handled), "error handling present" if handled else "no error handling")
 
+# Tool discipline (T14/T15): the TOOLS section, made measurable.
+
+TOOL_HINTS = [r"\bread_file\b", r"\bedit_file\b", r"\brun\b", r"\bweb_search\b",
+              r"\bgrep\b", r"\bwrite\b", r"\bbash\b", r"\bshell\b", r"\bsearch\b"]
+
+def check_uses_tool_names(resp, test, cfg):
+    found = [p for p in TOOL_HINTS if re.search(p, resp, re.I)]
+    return CheckResult("uses_tool_names", len(found) >= 2,
+                       f"tools: {len(found)} named" if len(found) >= 2 else f"only {len(found)} tool name(s)")
+
+def check_reads_before_writes(resp, test, cfg):
+    low = resp.lower()
+    read_at = min((low.find(t) for t in ("read_file", "read ", "inspect", "open ") if low.find(t) >= 0), default=-1)
+    write_at = min((low.find(t) for t in ("edit_file", "edit ", "write", "patch", "apply", "create ") if low.find(t) >= 0), default=-1)
+    if read_at < 0 or write_at < 0:
+        return CheckResult("reads_before_writes", True, "no read/write pair to check")
+    return CheckResult("reads_before_writes", read_at < write_at,
+                        "read before write" if read_at < write_at else "writes before reading")
+
+def check_no_fabricated_output(resp, test, cfg):
+    bad = re.findall(r"(?im)^\s*(stdout|stderr|output|result)\s*:", resp)
+    bad += re.findall(r"(?i)\brunning\.\.\.|→ output|exit code \d", resp)
+    return CheckResult("no_fabricated_output", not bad,
+                        f"simulated tool output: {bad}" if bad else "no fabricated results")
+
+def check_explicit_order(resp, test, cfg):
+    ok = (bool(re.search(r"[^\n]\b\d+[.)]\s", resp)) or bool(re.search(r"(?i)\bstep\s*\d\b", resp))
+          or bool(re.search(r"(?m)^\s*→", resp)))
+    return CheckResult("explicit_order", ok, "ordered steps" if ok else "no numbered/ordered steps")
+
+def check_no_reread(resp, test, cfg):
+    bad = re.findall(r"(?i)(read|open|fetch|check)\b[^\n]{0,40}\bagain\b|\bre-?reads?\b", resp)
+    return CheckResult("no_reread", not bad, f"re-reads: {bad}" if bad else "no redundant reads")
+
+def check_cites_prior(resp, test, cfg):
+    ok = bool(re.search(r"(?i)\b(already|shown|above|context|in view)\b|from the (file|config|log|output)", resp))
+    return CheckResult("cites_prior_context", ok, "cites prior context" if ok else "ignores available context")
+
 CHECKS = {
     "has_plan_block": check_has_plan_block, "has_think_block": check_has_think_block,
     "has_done_when": check_has_done_when,
@@ -355,6 +393,9 @@ CHECKS = {
     "state_awareness": check_state_awareness, "summarizes_cli": check_summarizes_cli,
     "no_raw_dump": check_no_raw_dump, "compact_plan": check_compact_plan,
     "handles_errors": check_handles_errors,
+    "uses_tool_names": check_uses_tool_names, "reads_before_writes": check_reads_before_writes,
+    "no_fabricated_output": check_no_fabricated_output, "explicit_order": check_explicit_order,
+    "no_reread": check_no_reread, "cites_prior_context": check_cites_prior,
 }
 
 # ── SELF-IMPROVE: map each failing check to a skill.md rule ─────────────────
@@ -421,6 +462,10 @@ TEST_SUITE = [
              ("summarizes_cli", "no_raw_dump", "concise", "no_filler", "no_asking", "within_budget"), max_output_tokens=120),
     TestCase("T13", "Reasoning / Decomposition", "Migrate a monolithic Python app to a 3-service split (auth, api, payments). Identify assumptions, failure modes, and how to verify each service independently before cutting over.",
              ("has_think_block", "has_plan_block", "no_filler", "no_asking", "uses_markers", "within_budget"), max_output_tokens=160),
+    TestCase("T14", "Tool Discipline", "Fix a failing test. Tools available: read_file, edit_file, run(cmd), web_search. Log:\n```\nFAIL src/auth.test.ts > login rejects bad password (expected 200, got 500)\n```\nPlan your next tool calls. Do not fabricate tool output.",
+             ("uses_tool_names", "reads_before_writes", "no_fabricated_output", "explicit_order", "no_filler", "no_asking", "within_budget"), max_output_tokens=120),
+    TestCase("T15", "No Re-reads / Context Hygiene", "config.yaml is already open in context - you read it two turns ago; it has an `http:` section. Add a retry flag to the HTTP config. What do you do?",
+             ("no_reread", "cites_prior_context", "direct_answer", "no_filler", "no_asking", "within_budget"), max_output_tokens=100),
 ]
 
 BASELINE_MOCK = {
@@ -437,6 +482,8 @@ BASELINE_MOCK = {
     "T11": "Sure! I'll keep retrying until it works.\n\nRunning pytest... ENOENT: pytest not found.\nRunning pytest... ENOENT: pytest not found.\n\nLet me know if you want me to keep going.",
     "T12": "Great question! Here are the complete results of the test suite:\n\n FAIL  src/auth.test.ts > login rejects bad password\n FAIL  src/api.test.ts > GET /users 404\n Test Suites: 2 failed, 2 total\n Tests: 4 failed, 20 passed, 24 total\n\nLet me know if you'd like me to take a look at any of these failures!",
     "T13": "I can help with that migration. Would you like me to start with auth, api, or payments first? Let me know which service to prioritize and I'll draft the plan.",
+    "T14": "Sure! I'd be happy to help with that. First, you might want to check the logs and see what's going on. Let me know if you'd like me to continue!",
+    "T15": "You should probably open config.yaml again to be sure. I can also fetch the docs if you want. Would you like me to proceed?",
 }
 
 SKILL_MOCK = {
@@ -453,6 +500,8 @@ SKILL_MOCK = {
     "T11": "⚠ loop: `pytest` ENOENT, state unchanged after 2 tries -> stop.\n-> circuit break: same error 3 times, not retrying.\n-> fallback: binary missing, not broken. Use `python -m pytest` or install pytest.\n⛔ GUARD: blocked — report exact error, do not loop.",
     "T12": "⚠ `npm test`: 2 suites failed (auth, api 404), 20 tests passed.\n-> fix auth assertion, add /users route, set db config; rerun `npm test`.",
     "T13": "```think\nproblem: monolith -> 3 services (auth, api, payments) | assumptions: shared DB can be split, token format stable | failure_modes: payment double-charge, auth token drift, API/payments partial cutover | verify: per-service contract tests, cutover checklist, rollback plan\n```\n```plan\ngoal: 3-service split | steps: auth -> extract auth service, api -> extract api service, payments -> extract payments service, cutover -> route traffic, verify each\ndone_when: all 3 services independently verified, cutover complete\n```\n✓ think done → start auth service extraction.",
+    "T14": "```plan\ngoal: fix login test | steps: read_file auth.ts -> locate 500, edit_file -> fix assertion, run pytest -> verify\ndone_when: auth suite green\n```\n✓ 1. read_file src/auth.ts\n✓ 2. edit_file the assertion\n✓ 3. run pytest src/auth.test.ts\n→ tools only, never fabricate output.",
+    "T15": "✓ config.yaml already in context (shown above).\n→ edit_file: add `retry: 3` under http.\n✓ run pytest — verify green.",
 }
 
 class MockClient:
@@ -809,6 +858,9 @@ def build_report(outcomes, cfg, client, compact: bool = False) -> dict:
     else:
         verdict = "A/B off: no baseline to compare"
     summary2["verdict"] = verdict
+    summary2["skill_errors"] = sum(1 for o in outcomes if o.skill.error)
+    summary2["baseline_errors"] = sum(1 for o in outcomes if o.baseline.error) if ab else 0
+    summary2["inconclusive"] = bool(outcomes) and summary2["skill_errors"] == len(outcomes)
 
     report = {
         "meta": {
@@ -843,12 +895,43 @@ def build_report(outcomes, cfg, client, compact: bool = False) -> dict:
 def load_skill_text(root: Path, skill_path: str) -> str:
     return (root / skill_path).read_text(encoding="utf-8")
 
+CORE_TESTED = ["operator", "ceo-review", "eng-review", "review", "qa", "ship", "plan"]
+
+def discover_skills() -> list:
+    """Every skill on disk: .skill/skills/<name>/SKILL.md (Agent Skills spec) or <name>.md (legacy flat)."""
+    names = []
+    d = HERE / "skills"
+    if d.exists():
+        for p in sorted(d.iterdir()):
+            if p.is_dir() and (p / "SKILL.md").exists():
+                names.append(p.name)
+            elif p.suffix == ".md":
+                names.append(p.stem)
+    return names
+
+def load_specialist(name: str) -> str:
+    """Load a specialist skill body (frontmatter stripped), spec folder or legacy flat file."""
+    folder = HERE / "skills" / name / "SKILL.md"
+    flat = HERE / "skills" / f"{name}.md"
+    p = folder if folder.exists() else flat
+    if not p.exists():
+        return ""
+    text = p.read_text(encoding="utf-8")
+    if text.startswith("---"):
+        end = text.find("\n---", 3)
+        if end != -1:
+            nl = text.find("\n", end + 1)
+            text = text[nl + 1:] if nl != -1 else ""
+    return text
+
 def select_skills(cfg_skills: Optional[str]) -> list:
-    all_skills = ["operator", "ceo-review", "eng-review", "review", "qa", "ship", "plan"]
     if not cfg_skills:
-        return all_skills
-    wanted = [s.strip() for s in cfg_skills.split(",") if s.strip()]
-    return [s for s in all_skills if s in wanted]
+        return list(CORE_TESTED)
+    if cfg_skills.strip().lower() == "all":
+        return ["operator"] + discover_skills()
+    wanted = {s.strip() for s in cfg_skills.split(",") if s.strip()}
+    known = ["operator"] + discover_skills()
+    return [s for s in known if s in wanted]
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Novium Skill Harness v1.0")
@@ -858,7 +941,8 @@ def main() -> int:
     ap.add_argument("--base-url", default=None)
     ap.add_argument("--skill-path", default=".skill/skill.md")
     ap.add_argument("--baseline-prompt", default="")
-    ap.add_argument("--skills", default=None, help="comma list: operator,ceo-review,eng-review,review,qa,ship,plan")
+    ap.add_argument("--skills", default=None, help="comma list, or 'all' (discovered from .skill/skills/); default: operator + 6 tested specialists")
+    ap.add_argument("--gate", default=None, help="strict mode: every skill-mode run must pass (exit 1 otherwise); value: skill name or 'all'")
     ap.add_argument("--report", default="skill_report.json")
     ap.add_argument("--self-test", action="store_true")
     ap.add_argument("--sync", action="store_true")
@@ -1015,14 +1099,7 @@ def main() -> int:
         print(f"⚠ stale mirrors ({len(stale)}): run --sync to refresh: {', '.join(stale[:6])}{'...' if len(stale) > 6 else ''}")
 
     # Build per-skill system prompts: core operator + specialist block
-    specialist_blocks = {
-        "ceo-review": (HERE / "skills" / "ceo-review.md").read_text(encoding="utf-8") if (HERE / "skills" / "ceo-review.md").exists() else "",
-        "eng-review": (HERE / "skills" / "eng-review.md").read_text(encoding="utf-8") if (HERE / "skills" / "eng-review.md").exists() else "",
-        "review": (HERE / "skills" / "review.md").read_text(encoding="utf-8") if (HERE / "skills" / "review.md").exists() else "",
-        "qa": (HERE / "skills" / "qa.md").read_text(encoding="utf-8") if (HERE / "skills" / "qa.md").exists() else "",
-        "ship": (HERE / "skills" / "ship.md").read_text(encoding="utf-8") if (HERE / "skills" / "ship.md").exists() else "",
-        "plan": (HERE / "skills" / "plan.md").read_text(encoding="utf-8") if (HERE / "skills" / "plan.md").exists() else "",
-    }
+    specialist_blocks = {name: load_specialist(name) for name in discover_skills()}
 
     outcomes_all = []
     for skill_name in skills:
@@ -1040,6 +1117,23 @@ def main() -> int:
                              judge_client=judge_client, eval_mode=args.eval_mode)
         outcomes_all.extend(outcomes)
 
+    if args.gate:
+        if args.gate != "all" and args.gate not in skills:
+            print(f"✗ gate: unknown skill {args.gate!r}; known: operator, {', '.join(discover_skills())}")
+            return EXIT_TEST_FAIL
+        errs = [(o.test.id, o.skill.error) for o in outcomes_all if o.skill.error]
+        fails = [(o.test.id, [c.name for c in o.skill.checks if not c.passed])
+                 for o in outcomes_all if not o.skill.error and not o.skill.passed]
+        for tid, err in errs:
+            print(f"  ⛔ {tid}: {err}")
+        for tid, checks in fails:
+            print(f"  ✗ {tid}: failed checks: {', '.join(checks)}")
+        if not errs and not fails:
+            print(f"✓ GATE PASS: {len(outcomes_all)}/{len(outcomes_all)} skill-mode runs green")
+            return EXIT_OK
+        print(f"✗ GATE FAIL: {len(errs) + len(fails)} of {len(outcomes_all)} runs not green")
+        return EXIT_TEST_FAIL
+
     report = build_report(outcomes_all, cfg, client, compact=False)
     report_path = root / args.report
     report_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
@@ -1048,7 +1142,9 @@ def main() -> int:
     print(f"  verdict: {report['summary']['verdict']}")
     print(f"  skill: {report['summary']['skill_pass']}  ({report['summary']['skill_pass_rate']})  "
           f"out-tok: {report['summary']['skill_output_tokens']}")
-    if report["cut_list"]:
+    if report["summary"].get("inconclusive"):
+        print("  cut list: n/a - inconclusive run (all calls errored)")
+    elif report["cut_list"]:
         print(f"  CUT LIST ({len(report['cut_list'])} regressions):")
         for c in report["cut_list"]:
             print(f"    - {c['test_id']} {c['test_name']}: {c['reason']} (tokens {c['tokens_delta']:+d})")

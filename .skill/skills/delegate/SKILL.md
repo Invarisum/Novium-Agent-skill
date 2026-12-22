@@ -1,3 +1,8 @@
+---
+name: delegate
+description: Split a plan into independent sub-tasks, spawn sub-agents in isolated worktrees at level 0, collect results, verify, merge. Use for parallelizable multi-part work ("delegate", "split this up", multi-agent mode).
+---
+
 # NOVIUM DELEGATE SKILL v1.0
 
 ## ROLE

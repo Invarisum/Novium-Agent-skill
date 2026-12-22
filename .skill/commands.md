@@ -10,6 +10,7 @@ python .skill/skill_harness.py --provider mock
 python .skill/skill_harness.py --provider mock --verbose
 python .skill/skill_harness.py --self-test
 python .skill/skill_harness.py --provider mock --tests T01,T11
+python .skill/skill_harness.py --provider mock --gate operator   # strict pass/fail
 ```
 
 ## Agent auto-load mirrors
@@ -62,7 +63,9 @@ python .skill/skill_harness.py --provider local --base-url http://localhost:1143
 --base-url <url>         # override endpoint
 --skill-path <path>      # skill file under test        (default .skill/skill.md)
 --baseline-prompt <text> # custom baseline prompt       (default empty)
---skills <list>          # comma list: operator,ceo-review,eng-review,review,qa,ship,plan
+--skills <list|all>      # comma list, or 'all' (discovered from .skill/skills/);
+                         # default: operator + 6 tested specialists
+--gate <skill|all>       # strict mode: exit 1 unless every skill-mode run passes
 --tests T01,T04,T11      # run a subset
 --report <path>          # report output                (default skill_report.json)
 --self-test              # run the check-function tests and exit
