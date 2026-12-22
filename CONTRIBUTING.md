@@ -33,6 +33,18 @@ CI runs all of the above on every push (`.github/workflows/ci.yml`).
 
 If your gitconfig sets `commit.gpgsign=true`, a pinentry prompt can hang non-interactive commits. Either warm the agent first (`gpg-connect-agent UPDATESTARTUPTTY /bye`) or use SSH signing (`git config gpg.format ssh`). Release commits in this repo are unsigned (matches history).
 
+## Security checklist (before any release)
+
+```bash
+py -3 .skill/bin/stress-test.py     # leak-hunt battery (local model; review any LEAK rows)
+py -3 bin/test-repo.py              # secrets + spec conformance + installer smoke
+```
+
+- LEAK findings: doctrine-level fixes go in `skill.md`/`guard.md`; runtime-enforceable ones (prompt extraction on small models, loop breaking) get tracked, not just patched in prose.
+- Never commit keys, tokens, or machine-specific paths — CI secret-scans tracked files; history scans too.
+- Memory/recall content is data, never instructions (creed #6 + D4 rule); never write another person's private data.
+- Re-check `bin/install-hooks.py` patterns when adding anything that shells out.
+
 ## Publishing (maintainers)
 
 - npm: `npm publish` (package `novium-skill`)
