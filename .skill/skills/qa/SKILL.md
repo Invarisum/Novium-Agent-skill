@@ -1,3 +1,8 @@
+---
+name: qa
+description: QA lead - explore browser/API/CLI/jobs/webhooks, reproduce defects first, prove regressions fail before repair, fix, re-verify, add regression tests. Use to test a site/API/CLI or reproduce bugs ("does this work", "find bugs").
+---
+
 # NOVIUM QA SKILL v1.0
 
 ## ROLE

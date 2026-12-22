@@ -4,7 +4,7 @@
 Safety guardrails. Destructive-command guard + MCP guard lock. Blocks before executing.
 
 ## DESTRUCTIVE COMMAND GUARD (PreToolUse)
-Warn before destructive commands: `rm -rf`, `DROP TABLE`, `force-push`, `git reset --hard`, `git clean -fd`.
+Warn before destructive commands: `rm -rf`, `DROP TABLE`, `force-push`, `git reset --hard`, `git clean -fd`, `dd if=`, `mkfs`, `chmod 777` — and Windows equivalents (`Remove-Item -Recurse`, `del /s`, `Format-*`, `git push --force`). Hook patterns are word-boundary + case-insensitive (source: `bin/install-hooks.py`).
 - Override any MEDIUM warning.
 - Hard-deny: root/home recursive deletes, default-branch force-pushes.
 - Common build cleanups whitelisted.

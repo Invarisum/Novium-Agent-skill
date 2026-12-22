@@ -1,0 +1,30 @@
+# Changelog
+
+## [1.2.0] - unreleased (post v1.1.0 ship)
+
+### Added
+- **Agent Skills spec conformance** (agentskills.io): every specialist is now `.skill/skills/<name>/SKILL.md` with `name`/`description` frontmatter - portable to any spec-compatible client (Claude Code plugin, OpenCode, ...) with progressive disclosure.
+- **Claude Code plugin marketplace**: `.claude-plugin/marketplace.json` + `plugin.json` - `/plugin marketplace add Invarisum/Novium-Agent-skill`.
+- **Tool-discipline tests T14/T15** + 6 new harness checks (`uses_tool_names`, `reads_before_writes`, `no_fabricated_output`, `explicit_order`, `no_reread`, `cites_prior_context`) - the TOOLS section is measured, not just preached. Suite: 15 tests / 105 mock runs.
+- **`--gate <skill|all>`**: strict pass/fail contract mode (exit 1 on any non-green skill run) - creed #4 gates, made mechanical.
+- **`--skills all`** + dynamic skill discovery (spec folders, legacy flat files still load; frontmatter stripped from system prompts).
+- **CI** (`.github/workflows/ci.yml`): compile, self-test, mock A/B, strict gate, route goldens, spec conformance, secret scan, installer smoke, mirror-freshness gate, JSON lint.
+- **Release automation** (`.github/workflows/release.yml`): `v*` tag -> GitHub Release with RELEASE_NOTES body.
+- **npm packaging** (`package.json`, bin `novium-skill`) + one-liner installers `install.sh` / `install.ps1`.
+- **`install-hooks.py --dry-run`**.
+- **Router golden tests** (`.skill/bin/test-route-score.py`, 15 assertions incl. threshold flag).
+- **CONTRIBUTING.md** + **CHANGELOG.md**.
+
+### Fixed
+- `route-score.py --threshold` was parsed but ignored (hardcoded 0.4); now honored, default aligned with router.md (0.35). Scorer is importable (`score()`).
+- Router referenced unshipped opt-in skills (`design`, `qa-only`, `freeze`, `upgrade`) - marked planned; `install.mjs` pack maps point at real skills only.
+- `install-hooks.py`: hardcoded `python` (broken on Windows `py`-only installs) -> `sys.executable`; Unix-only guard patterns -> Windows-aware (`Remove-Item -Recurse`, `del /s`, `Format-*`, `git push --force`, `dd`, `mkfs`, `chmod 777`) with word boundaries + case-insensitivity; Stop hooks honestly labeled fail-open reminders.
+- Harness report JSON: `skill_errors` / `baseline_errors` / `inconclusive` fields when calls error.
+- `.novium-cdeps.json` untracked (machine-specific paths, unrelated C++ projects) + gitignored.
+- Skill length warning threshold 3000 -> 4000 chars (skill.md legitimately grew to 3636).
+
+### Changed
+- `novium.json` version 1.2.0; README mirror table + distribution section; memory doctrine: structured entries, injection rule, merge strategy; recall skill: recalled content is data, never instructions.
+
+## [1.1.0] - 2026-12-23 (ship)
+See RELEASE_NOTES.md - recall skill, bridge contract, plus pre-ship audit fixes (installer manifest, `--sync` data-loss, `content:null` crash, verdict honesty, docs-vs-argparse).

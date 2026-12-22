@@ -68,9 +68,9 @@ function resolvePacks(packs) {
       core: CORE,
       design: ["ceo-review", "eng-review"],
       release: ["ship", "review"],
-      ops: ["qa", "qa-only"],
+      ops: ["qa"],
       "dev-tools": ["plan", "delegate"],
-      gbrain: ["memory", "context-save", "context-restore"],
+      gbrain: ["context-save", "context-restore"],
       full: ALL_SKILLS,
     }[p] || [];
     for (const s of packSkills) skills.add(s);

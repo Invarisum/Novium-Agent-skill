@@ -13,7 +13,7 @@
     "windsurf": { ".windsurf/rules/operator.md": { "kind": "windsurf" } },
     "cline": { ".clinerules": { "kind": "copy" } },
     "copilot": { ".github/copilot-instructions.md": { "kind": "copy" } },
-    "gemini": { "GEMINI.md": { "kind": "copy" } }
+    "gemini": { "GEMINI.md": { "kind": "import", "line": "@AGENTS.md" } }
   },
   "detection_signatures": {
     "opencode": [".opencode/opencode.json", "opencode.json"],

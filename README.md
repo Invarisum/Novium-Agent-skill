@@ -1,13 +1,16 @@
 ﻿# Novium Agent Skill
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 One skill system, every agent, first view.
 
 A universal agent harness for coding agents: a route-first operator skill,
 specialist skills, cited memory, context budgeting, and agent mirrors that
 land in every agent's auto-load file at session start.
 
-Modeled on Garry Tan's gstack / gskills / gbrain: specialist skills + router +
-"delete what loses".
+Pattern lineage: gstack / gskills / gbrain — specialist skills + router +
+"delete what loses". Specialist skills follow the open
+[Agent Skills](https://agentskills.io/) format.
 
 ## What it is
 
@@ -38,7 +41,7 @@ agents:
 | `.skill/creed.md` | seven laws every skill follows |
 | `.skill/memory.md` | shared, cited memory doctrine |
 | `.skill/context-bill.md` | context budgeting + prompt caching |
-| `.skill/skills/*.md` | specialist skills |
+| `.skill/skills/<name>/SKILL.md` | specialist skills (Agent Skills spec: `name` + `description` frontmatter) |
 | `.skill/bin/route-score.py` | router confidence scorer |
 | `.skill/skill_harness.py` | A/B harness: context cost, output tokens, compliance, cut list, self-improve, eval |
 | `.skill/agent-map.json` | agent auto-load map + detection signatures |
@@ -58,6 +61,7 @@ agents:
 | Windsurf | `.windsurf/rules/operator.md` | `always_on` |
 | Cline | `.clinerules` | loaded at session start |
 | OpenCode / Claude skills | `.opencode/skills/operator/SKILL.md` | advertised via `skill` tool |
+| Claude Code / Gemini CLI | `CLAUDE.md`, `GEMINI.md` | `@AGENTS.md` import stubs |
 
 The mirrors are generated from `.skill/skill.md` - never edit a mirror by hand:
 
@@ -73,6 +77,14 @@ node bin/install.mjs --all          # all packs + hooks + memory store
 node bin/install.mjs --pack core    # core pack only
 node bin/install.mjs --hooks        # install ~/.claude/settings.json hooks
 ```
+
+## Distribution
+
+- **One-liner**: `bash install.sh` (Linux/macOS) · `powershell -ExecutionPolicy Bypass -File install.ps1` (Windows)
+- **npm**: package `novium-skill` (bin: `novium-skill`; publish by maintainers)
+- **Claude Code plugin marketplace**: `/plugin marketplace add Invarisum/Novium-Agent-skill`
+- **Agent Skills spec clients**: skills are spec-format folders — compatible agents discover via frontmatter `description` and load bodies on demand (progressive disclosure)
+- **skills.sh**: submit the repo after a tagged release
 
 ## Router confidence
 

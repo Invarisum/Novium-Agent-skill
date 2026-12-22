@@ -1,3 +1,8 @@
+---
+name: ceo-review
+description: Founder-mode review - rethink the problem, find the 10-star product, challenge premises, weigh implementation alternatives with honest effort estimates. Use for new ideas, pitches, strategy, scope ("is this worth building", "think bigger").
+---
+
 # NOVIUM CEO REVIEW SKILL v1.0
 
 ## ROLE

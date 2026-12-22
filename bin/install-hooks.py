@@ -2,11 +2,15 @@
 """
 NOVIUM HOOKS INSTALLER
 Registers the Novium skill-system hooks in ~/.claude/settings.json:
-- PreToolUse destructive-command guard (blocks rm -rf / DROP TABLE / force-push before they run)
-- Stop skill-contracts (blocks a skill from ending without required outputs)
-- Stop timeline cleanup (fail-open session timeline)
+- PreToolUse destructive-command guard (blocks rm -rf / DROP TABLE / force-push /
+  Windows equivalents before they run; word-boundary, case-insensitive)
+- Stop reminders (fail-open nudges - they do NOT block the stop)
+
+Usage:
+  python bin/install-hooks.py            # install (merges, dedupes by description)
+  python bin/install-hooks.py --dry-run  # print what would be written, write nothing
 """
-import json, os, sys
+import argparse, json, sys
 from pathlib import Path
 
 try:
@@ -16,15 +20,32 @@ except Exception:
 
 SETTINGS = Path.home() / ".claude" / "settings.json"
 
+# Word-boundary + case-insensitive patterns (re.I applied at match time).
 DESTRUCTIVE_PATTERNS = [
-    r"rm -rf", r"rm -r", r"DROP TABLE", r"force-push", r"git reset --hard", r"git clean -fd",
+    r"\brm\s+-(r|rf|fr)\b",             # rm -r, rm -rf
+    r"\bdd\s+if=",                      # raw disk writes
+    r"\bmkfs\b",
+    r"\bdel\s+/[sqf]",                  # Windows del /s /q /f
+    r"Remove-Item\b[^\n]*-Recurse",     # PowerShell recursive delete
+    r"\bFormat-[A-Za-z]+\b",            # Format-Volume etc.
+    r"\bgit\s+push\b[^\n]*(--force|-f)\b",
+    r"\bgit\s+reset\s+--hard\b",
+    r"\bgit\s+clean\s+-[fd]",
+    r"\bDROP\s+(TABLE|DATABASE)\b",
+    r"force-push",
+    r"\bchmod\s+(-R\s+)?777\b",
 ]
+
+GUARD_PY = ("import re,sys; cmd=sys.argv[1]; pats=" + repr(DESTRUCTIVE_PATTERNS) + ";"
+            " [print(f'\u26d4 GUARD: destructive command blocked: {p}') or sys.exit(1)"
+            " for p in pats if re.search(p, cmd, re.I)]")
 
 HOOKS = {
     "PreToolUse": [
         {
             "matcher": "Bash|PowerShell",
-            "command": "python -c \"import re,sys; cmd=sys.argv[1]; pats="+repr(DESTRUCTIVE_PATTERNS)+"; [print(f'⛔ GUARD: destructive command blocked: {p}') or sys.exit(1) for p in pats if re.search(p, cmd)]\" $TOOL_INPUT",
+            # sys.executable, not bare `python` - Windows boxes often only have `py`
+            "command": f'"{sys.executable}" -c "{GUARD_PY}" $TOOL_INPUT',
             "description": "Novium destructive-command guard",
         }
     ],
@@ -32,12 +53,12 @@ HOOKS = {
         {
             "matcher": "*",
             "command": "echo 'Novium skill contract: confirm required outputs before stopping.'",
-            "description": "Novium skill contracts",
+            "description": "Novium skill contract reminder (fail-open, does not block)",
         },
         {
             "matcher": "*",
             "command": "echo 'Novium timeline cleanup (fail-open).'",
-            "description": "Novium session timeline cleanup",
+            "description": "Novium session timeline cleanup (fail-open)",
         },
     ],
 }
@@ -51,9 +72,11 @@ def load_settings():
             return {}
     return {}
 
+
 def save_settings(data):
     SETTINGS.parent.mkdir(parents=True, exist_ok=True)
     SETTINGS.write_text(json.dumps(data, indent=2), encoding="utf-8")
+
 
 def merge_hooks(settings, new_hooks):
     existing = settings.get("hooks", {})
@@ -68,14 +91,23 @@ def merge_hooks(settings, new_hooks):
     settings["hooks"] = existing
     return settings
 
+
 def main():
-    settings = load_settings()
-    settings = merge_hooks(settings, HOOKS)
+    ap = argparse.ArgumentParser(description="Novium hooks installer")
+    ap.add_argument("--dry-run", action="store_true", help="print what would be written; write nothing")
+    args = ap.parse_args()
+
+    settings = merge_hooks(load_settings(), HOOKS)
+    if args.dry_run:
+        print(f"# dry run - would write {SETTINGS}:")
+        print(json.dumps(settings, indent=2))
+        return
     save_settings(settings)
-    print(f"✓ hooks installed in {SETTINGS}")
+    print(f"\u2713 hooks installed in {SETTINGS}")
     for event, hooks in HOOKS.items():
         for h in hooks:
             print(f"  {event}: {h['description']}")
+
 
 if __name__ == "__main__":
     main()
