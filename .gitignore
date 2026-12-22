@@ -1,0 +1,44 @@
+# Novium Agent Skill System v1.0 — .gitignore
+
+# Generated artifacts / reports
+skill_report.json
+STRESS_REPORT.md
+prompt_cache.json
+
+# OS
+.DS_Store
+Thumbs.db
+*.log
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.coverage
+htmlcov/
+.env
+.venv/
+venv/
+
+# Node
+node_modules/
+package-lock.json
+npm-debug.log*
+
+# IDE / editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Windows
+desktop.ini
+
+# Agent state (memory is intentional, but runtime lockfiles are not)
+.novium/memory/*.lock
+
+# compiled engram substrate (derived from .novium/memory - auto-refreshed by recall)
+.novium/engrams/
+.novium/memory/rewards.jsonl
