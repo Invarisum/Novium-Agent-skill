@@ -9,6 +9,12 @@
   "ecosystem": {
     "workspace": "..\\novium.workspace.json",
     "role": "agent-skill",
+    "skills": {
+      "packs": ["core", "design", "release", "ops", "dev-tools", "gbrain"],
+      "core": ["skill", "router", "levels", "guard", "creed", "context-bill", "memory"],
+      "specialists": ["ceo-review", "eng-review", "review", "qa", "ship", "plan", "delegate", "recall", "context-save", "context-restore", "write-skill"],
+      "opt_in": []
+    },
     "bridge": {
       "provider": "../Novium RAG dataset compiler",
       "module": "rag_engine.agent_bridge",
