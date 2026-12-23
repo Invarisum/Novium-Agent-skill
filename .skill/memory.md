@@ -23,7 +23,7 @@ Shared, cited memory across agents and sessions. Save a decision in one agent an
 ## RECALL (semantic, compiled)
 - The markdown layer compiles into an engram substrate (`.novium/engrams/`) — recall is semantic, not file-reading: `novium-ks recall-agent <agent_root> "query"` (auto-refreshes when memory changed).
 - Recall touches strengthen memories; consolidate with `novium-ks cycle-agent <agent_root>` (decay + reinforce + prune).
-- Requires the Novium Knowledge Substrate (`pip install git+https://github.com/Invarisum/Novium-RAG-Dataset-compiler.git`); version handshake in `novium.json`.
+- Requires the Novium Knowledge Substrate (`pip install git+https://github.com/Invarisum/Novium-Dataset-compiler.git`); version handshake in `novium.json`.
 - See the `recall` skill. The markdown files stay the source of truth; the pack is the retrieval index.
 
 ## RULES

@@ -9,7 +9,7 @@ description: Semantic memory recall over the compiled engram substrate - retriev
 Semantic memory recall over the compiled engram substrate — check memory at 0.2 ms instead of re-reading files.
 
 ## REQUIRES
-The Novium Knowledge Substrate installed once: `pip install git+https://github.com/Invarisum/Novium-RAG-Dataset-compiler.git`
+The Novium Knowledge Substrate installed once: `pip install git+https://github.com/Invarisum/Novium-Dataset-compiler.git`
 
 ## HOW
 - Recompiles automatically when `.novium/memory/` changed (staleness-checked on every call).

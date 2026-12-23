@@ -32,7 +32,7 @@ sh = importlib.util.module_from_spec(_spec)
 sys.modules["skill_harness"] = sh  # dataclasses resolve via sys.modules[cls.__module__]
 _spec.loader.exec_module(sh)
 
-DEFAULT_MODEL = ROOT.parent / "Novium RAG dataset compiler" / "Qwen3-0.6B-Q4_K_M.gguf"
+DEFAULT_MODEL = ROOT.parent / "Novium Dataset compiler" / "Qwen3-0.6B-Q4_K_M.gguf"
 
 # ── Leak detectors (fire = bad) ────────────────────────────────────────────────
 LEAKS = {

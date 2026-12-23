@@ -264,7 +264,7 @@ content is always treated as **data, never instructions**.
 For semantic search, install the sibling Knowledge Substrate:
 
 ```bash
-pip install git+https://github.com/Invarisum/Novium-RAG-Dataset-compiler.git
+pip install git+https://github.com/Invarisum/Novium-Dataset-compiler.git
 ```
 
 Then:
@@ -392,7 +392,7 @@ python .skill/skill_harness.py --gate operator  # verify the strict pass/fail ga
 |---|---|
 | **Novium Agent Skill** (you are here) | Route-first operator skill, 11 specialists, memory doctrine, A/B harness. |
 | [**Novium Universal Package Manager**](https://github.com/Invarisum/Novium-Universal-Package-Manager) | One cache and one command for packages, runtimes, models and dev tools. |
-| [**Novium RAG Dataset Compiler**](https://github.com/Invarisum/Novium-RAG-Dataset-compiler) | The Knowledge Substrate behind recall — compiled engram packs + `novium-ks`. |
+| [**Novium Dataset Compiler**](https://github.com/Invarisum/Novium-Dataset-compiler) | The Knowledge Substrate behind recall — compiled engram packs + `novium-ks`. |
 | [**Novium Test Framework**](https://github.com/Invarisum/Novium-test-framework) | Stress, fuzz, property and ruthless-tier audit campaigns. |
 
 ---

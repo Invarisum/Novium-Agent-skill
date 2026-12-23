@@ -26,7 +26,7 @@
       "root": ".novium/cache",
       "shared": true,
       "kinds": ["skill", "dataset"],
-      "unified_with": "novium_rag_compiler"
+      "unified_with": "novium_dataset_compiler"
     },
     "skills": {
       "packs": ["core", "design", "release", "ops", "dev-tools", "gbrain"],
@@ -35,14 +35,14 @@
       "opt_in": []
     },
     "datasets": {
-      "compiler": "../Novium RAG dataset compiler",
+      "compiler": "../Novium Dataset compiler",
       "module": "rag_engine",
       "bridge": "agent_bridge",
       "compile_on_install": true,
       "memory_layout": ".novium/memory + .skill"
     },
     "bridge": {
-      "provider": "../Novium RAG dataset compiler",
+      "provider": "../Novium Dataset compiler",
       "module": "rag_engine.agent_bridge",
       "contract": "compile_agent / recall / --outcome / --cycle; memory layout .novium/memory + .skill",
       "bidirectional": true,
