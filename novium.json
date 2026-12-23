@@ -21,16 +21,32 @@
       "lint": "node bin/lint.mjs",
       "install": ["node", "bin/install.mjs", "--target", "{project}"]
     },
+    "cache": {
+      "manifest": ".novium/installed.json",
+      "root": ".novium/cache",
+      "shared": true,
+      "kinds": ["skill", "dataset"],
+      "unified_with": "novium_rag_compiler"
+    },
     "skills": {
       "packs": ["core", "design", "release", "ops", "dev-tools", "gbrain"],
       "core": ["skill", "router", "levels", "guard", "creed", "context-bill", "memory"],
       "specialists": ["ceo-review", "eng-review", "review", "qa", "ship", "plan", "delegate", "recall", "context-save", "context-restore", "write-skill"],
       "opt_in": []
     },
+    "datasets": {
+      "compiler": "../Novium RAG dataset compiler",
+      "module": "rag_engine",
+      "bridge": "agent_bridge",
+      "compile_on_install": true,
+      "memory_layout": ".novium/memory + .skill"
+    },
     "bridge": {
       "provider": "../Novium RAG dataset compiler",
       "module": "rag_engine.agent_bridge",
-      "contract": "compile_agent / recall / --outcome / --cycle; memory layout .novium/memory + .skill"
+      "contract": "compile_agent / recall / --outcome / --cycle; memory layout .novium/memory + .skill",
+      "bidirectional": true,
+      "improves_with": "agent-improve"
     }
   }
 }
