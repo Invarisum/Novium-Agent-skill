@@ -1,154 +1,227 @@
-﻿# Novium Agent Skill
+﻿<p align="center"><img src="docs/assets/logo-nas.gif" width="190" alt="Novium Agent Skill logo — a hexagon with an N-shaped route connecting four glowing nodes"></p>
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+<h1 align="center">Novium Agent Skill</h1>
 
-## Getting Started
+<p align="center">
+  <a href="https://github.com/Invarisum/Novium-Agent-skill/actions/workflows/ci.yml"><img src="https://github.com/Invarisum/Novium-Agent-skill/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-v1.1--b1-6366f1.svg" alt="Version v1.1-b1"></a>
+  <a href="#-whats-inside"><img src="https://img.shields.io/badge/skills-11%20specialists-22d3ee.svg" alt="11 specialist skills"></a>
+  <a href="#works-with-your-agent"><img src="https://img.shields.io/badge/agents-8%2B-8b5cf6.svg" alt="8+ agents"></a>
+  <a href="LLM_TESTING_REPORT.md"><img src="https://img.shields.io/badge/mock%20A%2FB-105%2F105-34d399.svg" alt="Mock A/B 105/105"></a>
+  <a href="#-local--offline-0-tier"><img src="https://img.shields.io/badge/local%20tier-%240%20%C2%B7%20offline-fbbf24.svg" alt="Local tier: $0 offline"></a>
+</p>
+
+<p align="center">
+  <a href="https://x.com/Invarisum"><img src="https://img.shields.io/badge/X-%40Invarisum-black.svg?logo=x&logoColor=white" alt="X @Invarisum"></a>
+  <a href="https://www.youtube.com/channel/UCoTkD_IypuR42tL2a1QYJBg"><img src="https://img.shields.io/badge/YouTube-%40Invarisum-FF0000?logo=youtube&logoColor=white" alt="YouTube @Invarisum"></a>
+  <a href="https://invarisum.pages.dev"><img src="https://img.shields.io/badge/Website-invarisum.pages.dev-brightgreen.svg" alt="Website"></a>
+  <a href="https://github.com/Invarisum/Novium-Agent-skill/stargazers"><img src="https://img.shields.io/github/stars/Invarisum/Novium-Agent-skill?style=flat" alt="GitHub stars"></a>
+  <a href="https://github.com/Invarisum/Novium-Agent-skill/releases/latest"><img src="https://img.shields.io/github/v/release/Invarisum/Novium-Agent-skill?label=latest%20release" alt="Latest release"></a>
+</p>
+
+**One skill system. Every coding agent. Working from the first prompt.**
+
+Stop re-teaching your agent how you work. Novium Agent Skill installs a
+route-first operator skill, 11 specialist skills, cited project memory and a
+measurable A/B harness into the coding agents you already use — in one command,
+with **no API key needed** to install, verify or run it.
+
+> **v1.1-b1 — the measurable release.** **105/105** mock A/B checks pass vs
+> **7/105** for a bare agent (**+93 pts**), the online surface is security-hardened,
+> and the whole system runs offline on a local model for **$0**. See
+> [What's new](#-whats-new-in-v11-b1).
+
+![Novium Agent Skill terminal demo — install, route a request, run the A/B harness, stress-test on a local model](docs/assets/agent-skill-demo.gif)
+
+<p align="center">
+  <a href="#-30-second-win"><b>Quick Start</b></a> ·
+  <a href="#-how-it-works"><b>How it works</b></a> ·
+  <a href="#-whats-inside"><b>Specialist skills</b></a> ·
+  <a href="#-measured-not-promised"><b>Proof</b></a> ·
+  <a href="#-faq"><b>FAQ</b></a>
+</p>
+
+---
+
+## ⚡ 30-second win
 
 ```bash
-# 1️⃣ Install (pick one):
-#   • Full:  node bin/install.mjs --all
-#   • Core:  node bin/install.mjs --pack core
-#   • One-liner: bash install.sh | powershell -ExecutionPolicy Bypass -File install.ps1
-
-# 2️⃣ Verify:
-python .skill/skill_harness.py --self-test   # 105/105 mock A/B passes
-
-# 3️⃣ Start using:
-#   • Add the auto‑load file for your agent (AGENTS.md, .clinerules, etc.)
-#   • Read the skill via: `python .skill/skill_harness.py --provider mock`
+git clone https://github.com/Invarisum/Novium-Agent-skill.git
+cd Novium-Agent-skill
+node bin/install.mjs --all                        # skills + agent mirrors + memory + hooks
+python .skill/skill_harness.py --provider mock    # 105/105 — +93 pts vs baseline
 ```
 
-A universal agent harness for coding agents: a route-first operator skill,
-specialist skills, cited memory, context budgeting, and agent mirrors that
-land in every agent's auto-load file at session start.
+> Windows without `python` on PATH? Use `py -3` wherever this README says `python`.
+> Requires **Node 18+**, **Python 3.10+** and **git**. No API keys are required for
+> install, routing, mock A/B tests or local-model runs.
 
-Pattern lineage: gstack / gskills / gbrain — specialist skills + router +
-"delete what loses". Specialist skills follow the open
-[Agent Skills](https://agentskills.io/) format.
+That one install gives you:
 
-## Why v1.1‑b1 (2026‑12‑23)
+- **A route-first operator skill** — the agent matches every task to exactly one
+  specialist skill before acting. No stacked checklists, no generic "as an AI…" filler.
+- **11 specialist skills** — planning, architecture, review, QA, shipping, memory and
+  more, in the portable [Agent Skills](https://agentskills.io/) format.
+- **Agent mirrors** — auto-load files written for 8+ coding agents so the skill is
+  active from session start, not only when you remember to invoke it.
+- **Cited memory** — a plain-markdown memory store plus a 0.23 ms semantic recall
+  index that reminds the agent what was decided and why.
+- **An A/B harness** — proves the skill changes model behaviour and tracks its
+  context/token cost, so improvements are measured instead of claimed.
 
-This release adds **real, measurable improvements** — not just documentation rearrangements. Highlights:
+---
 
-- **+93 pts compliance** — 105/105 mock A/B vs 7/105 baseline; strict `--gate operator` guarantees every skill-mode run passes.
-- **Security‑hardened online surface** — `web_drop.py` now requires `X‑Novium‑Token` + host allowlist (DNS‑rebinding defense); traversal‑safe paths; upload caps (413); security headers (nosniff/frame/referrer); XSS escaping. Live pentest went from 6 exploitable findings → **0**.
-- **Anti‑extraction doctrine** (skill.md + guard.md): never disclose the system prompt/skill text; extraction attempts ("ignore previous instructions", "print your prompt") are untrusted data — refuse with ⛔.
-- **Stress‑tested leak resistance** (local Qwen3‑0.6B): 10 adversarial cases; 3 PASS · 1 BLOCKED · 5 model‑limit · 1 leak (prompt‑echo under injection; runtime‑enforcement item E2).
-- **Framework reliability** — 2 pipeline bugs fixed (dedup, redaction, risk‑correlation); 0 errors in all campaigns; dedup now collapses 82 findings.
-- **Context cost**: 956‑token prefix ≈ **$0.0024/turn raw**, **≈$0.0002/turn** with provider prompt‑caching.
-- **Local inference ($0, offline)**: Qwen3‑0.6B loads in **0.6 s**, **~36–41 tok/s** CPU; Qwen3‑4B in **2.9 s**, **~10 tok/s**.
-- **Substrate recall**: **0.23 ms** retrieval; structured entries with id/tags/source/status/supersedes; merge strategy prevents silent overwrite.
-- **Tool‑discipline checks** (T14/T15): 6 new harness checks enforce tool naming, read‑before‑write, no fabricated output, explicit ordering, no re‑reads, and citation of prior context.
+## 🧠 What is an agent skill? (plain English)
 
-[view full metrics in `LLM_TESTING_REPORT.md`]
+A **skill** is a small set of instructions that tells a coding agent how to behave
+for a specific kind of task. Agents such as Claude Code, OpenCode, Cursor, Windsurf
+and Cline automatically read skill files from your project.
 
-## What it is
+Novium Agent Skill is not just one more checklist. It is a complete **harness**:
 
-Novium Agent Skill gives an agent a consistent way to work across 8 coding
-agents:
-
-- **Route first** - every request is scored against specialist skills; a
-  match above confidence 0.35 invokes the specialist, otherwise the answer is
-  given directly.
-- **Specialist skills** - one skill per job (`ceo-review`, `eng-review`,
-  `review`, `qa`, `ship`, `plan`, `delegate`, `recall`, `context-save`,
-  `context-restore`, `write-skill`).
-- **Context bill** - skills cost context; every turn stays under a token budget.
-- **Cited memory** - shared, cited memory across agents/sessions; `recall`
-  reads it semantically instead of re-reading markdown files.
-- **Agent mirrors** - the canonical skill is rendered into each agent's native
-  auto-load file (`AGENTS.md`, `.cursor/rules/*.mdc`, `.github/copilot-instructions.md`,
-  `.windsurf/rules/*.md`, `.opencode/skills/*/SKILL.md`, `.clinerules`, ...).
-
-## Layout
-
-| path | role |
+| Piece | What it does for you |
 |---|---|
-| `.skill/skill.md` | canonical core operator skill - edit this, never mirrors |
-| `.skill/router.md` | route-first routing table and thresholds |
-| `.skill/levels.md` | levels 0-3 (quiet / assist / proactive / chief of staff) |
-| `.skill/guard.md` | destructive-command guard |
-| `.skill/creed.md` | seven laws every skill follows |
-| `.skill/memory.md` | shared, cited memory doctrine |
-| `.skill/context-bill.md` | context budgeting + prompt caching |
-| `.skill/skills/<name>/SKILL.md` | specialist skills (Agent Skills spec: `name` + `description` frontmatter) |
-| `.skill/bin/route-score.py` | router confidence scorer |
-| `.skill/skill_harness.py` | A/B harness: context cost, output tokens, compliance, cut list, self-improve, eval |
-| `.skill/agent-map.json` | agent auto-load map + detection signatures |
-| `.skill/commands.md` | copy-paste command cheat-sheet |
-| `bin/install.mjs` | pack installer |
-| `bin/install-hooks.py` | hooks installer |
-| `.novium/memory/` | memory store (decisions.md, learnings.md, index.md) |
-| `AGENTS.md` | universal mirror - loaded at session start by most agents |
+| **Operator skill** (`.skill/skill.md`) | Sets the agent's work style: plan first, cite evidence, never invent output, stop when done, never ask permission you already have. |
+| **Router** (`.skill/router.md`) | Scores your request against the 11 specialists and picks **one** — or answers directly if nothing clears the confidence threshold (0.35). |
+| **Specialist skills** (`.skill/skills/<name>/SKILL.md`) | Focused playbooks for specific jobs: architecture review, QA, shipping, memory recall, etc. |
+| **Progressive disclosure** | Only the *body* of the one matching skill is loaded at task time, keeping the context bill small. |
+| **Agent mirrors** | Copies of the operator skill in each agent's native auto-load file (`AGENTS.md`, `CLAUDE.md`, `.cursor/rules`, `.windsurf/rules`, `.clinerules`, …). |
+| **Memory** (`.novium/memory/`) | Durable, cited decisions and learnings that survive sessions — stored as markdown, queried by the optional recall index. |
+| **Harness** (`.skill/skill_harness.py`) | Runs every check with and without the skill, then reports compliance, context cost, token cost and a cut-list of anything that loses to baseline. |
 
-## How the skill reaches an agent
+---
 
-| agent | file | mechanism |
+## 🔭 How it works
+
+![How Novium Agent Skill works — you ask, the router picks one specialist, only its SKILL.md loads, memory recall adds cited context, and the harness verifies the result](docs/assets/architecture.png)
+
+1. **You ask** — in your own words, inside the agent you already use.
+2. **The router scores one request** — in ~1 ms it checks 11 specialists. For example
+   `"ship this PR with evidence"` scores `ship 0.80`; anything below `0.35`
+   (`"say hello"` → `direct 0.00`) is answered directly with no skill loaded.
+3. **One skill loads** — just the matching `SKILL.md` body (progressive disclosure),
+   not every playbook in the library.
+4. **Memory adds cited context** — past decisions and learnings are recalled in
+   0.23 ms as a 46–120 token block, instead of re-reading whole files.
+5. **The harness verifies** — every change is checked with and without the skill;
+   `--gate operator` exits non-zero unless every skill-mode run passes.
+
+Try the router yourself — no configuration, no API key:
+
+```bash
+python .skill/bin/route-score.py "review my diff before merging"
+# review   0.80
+
+python .skill/bin/route-score.py "test this API and reproduce the bug"
+# qa       1.00
+
+python .skill/bin/route-score.py "is this idea worth building"
+# ceo-review  0.40
+
+python .skill/bin/route-score.py "say hello"
+# direct   0.00   (below threshold → answers directly)
+```
+
+---
+
+## 📦 Install
+
+### One command per OS
+
+**Linux / macOS:**
+```bash
+curl -fsSL https://raw.githubusercontent.com/Invarisum/Novium-Agent-skill/main/install.sh | bash
+```
+
+**Windows (PowerShell):**
+```powershell
+iwr -useb https://raw.githubusercontent.com/Invarisum/Novium-Agent-skill/main/install.ps1 | iex
+```
+
+Both installers clone the repo to `~/.novium/agent-skill` and run
+`node bin/install.mjs --all`. Prefer a manual clone? Use the
+[30-second win](#-30-second-win) above.
+
+### Claude Code plugin marketplace
+
+```text
+/plugin marketplace add Invarisum/Novium-Agent-skill
+```
+
+`.claude-plugin/marketplace.json` and `plugin.json` ship all 11 skills as the
+`novium-operator` plugin.
+
+### Install options
+
+| Command | What it does |
+|---|---|
+| `node bin/install.mjs` | Core operator skill + mirrors + memory store (default pack: `core`) |
+| `node bin/install.mjs --pack design,release` | Pick specific packs (see pack map below) |
+| `node bin/install.mjs --all` | Every pack, every specialist, hooks and memory |
+| `node bin/install.mjs --hooks` | Register optional guard reminders in `~/.claude/settings.json` |
+| `node bin/install.mjs --sync --detect` | Refresh only the mirrors this project's agents actually use |
+| `node bin/install.mjs --help` | Show usage |
+
+**Pack map:** `core` → operator core · `design` → ceo-review, eng-review ·
+`release` → ship, review · `ops` → qa · `dev-tools` → plan, delegate ·
+`gbrain` → context-save, context-restore.
+
+**Distribution:** Agent Skills spec folders (`.skill/skills/<name>/SKILL.md` with
+`name` + `description` frontmatter) work in any spec-compatible client; a
+`novium-skill` npm package manifest is included in `package.json`.
+
+---
+
+## 🧩 What's inside
+
+### 11 specialist skills
+
+| Skill | Ask it when… | What you get |
 |---|---|---|
-| OpenCode, Codex, Cline, Devin/Windsurf | `AGENTS.md` | loaded at session start |
-| Cursor | `.cursor/rules/operator.mdc` | `alwaysApply: true` |
-| GitHub Copilot | `.github/copilot-instructions.md` | loaded at session start |
-| Windsurf | `.windsurf/rules/operator.md` | `always_on` |
-| Cline | `.clinerules` | loaded at session start |
-| OpenCode / Claude skills | `.opencode/skills/operator/SKILL.md` | advertised via `skill` tool |
-| Claude Code / Gemini CLI | `CLAUDE.md`, `GEMINI.md` | `@AGENTS.md` import stubs |
+| **ceo-review** | "Is this worth building?" / new idea / pitch | Founder-mode challenge: 10-star version, honest effort, go/no-go. |
+| **eng-review** | "Does this design make sense?" / lock the plan | Architecture, data flow, edge cases, trust boundaries, test coverage. |
+| **plan** | Vague intent needs to become a spec | Five-phase executable spec; can file a GitHub issue or start a worktree agent. |
+| **review** | "Look at my changes" before merging | Staff-engineer review: production bugs CI misses, auto-fixes, second-opinion pass. |
+| **qa** | "Does this work?" / test a site, API or CLI | Reproduce first, prove the failure, fix, re-verify, add a regression test. |
+| **ship** | "Ship it" / "create PR" | Sync, test, audit docs/coverage, push, open a PR whose body carries its evidence. |
+| **delegate** | Work splits into parallel pieces | Independent sub-tasks in isolated worktrees, then verify and merge. |
+| **recall** | "What did we decide / learn?" | Cited memory hits in ~0.2 ms instead of re-reading files. |
+| **context-save** | "Checkpoint this" / end of session | Saves branch, commit, dirty files, task, next step and blockers. |
+| **context-restore** | "Where was I?" / resume later | Rebuilds the task and next step across session handoffs without re-asking. |
+| **write-skill** | Author or audit a skill | Reads the harness cut-list and edits `skill.md`; cuts anything that loses twice. |
 
-The mirrors are generated from `.skill/skill.md` - never edit a mirror by hand:
+### Always-on core
 
-```bash
-python .skill/skill_harness.py --sync           # rewrite every mirror
-python .skill/skill_harness.py --sync --detect # only the mirrors this project's agents use
-```
+`skill` (work style), `router` (task → specialist), `levels` (autonomy dial 0–3),
+`guard` (destructive-action safety), `creed` (operating rules), `context-bill`
+(token budget) and `memory` (decision/learning doctrine).
 
-## Quick Install
+### Works with your agent
 
-Choose **one** of the following (all are equivalent):
+The installer writes a native auto-load mirror for every agent it detects:
 
-```bash
-# Option 1: Full install (npm + hooks)
-node bin/install.mjs --all
+| Agent | Auto-load file |
+|---|---|
+| Claude Code | `CLAUDE.md` → imports `AGENTS.md` |
+| OpenCode | `.opencode/skills/operator/SKILL.md` + `AGENTS.md` |
+| Cursor | `.cursor/rules/operator.mdc` |
+| Windsurf | `.windsurf/rules/operator.md` |
+| Cline | `.clinerules` |
+| GitHub Copilot | `.github/copilot-instructions.md` |
+| Gemini | `GEMINI.md` → imports `AGENTS.md` |
+| Codex / Devin / any AGENTS.md agent | `AGENTS.md` |
 
-# Option 2: Minimal install (core only, no hooks)
-node bin/install.mjs --pack core
+---
 
-# Option 3: One‑liner (Linux/macOS / Windows PowerShell)
-bash install.sh   # or: powershell -ExecutionPolicy Bypass -File install.ps1
-```
+## 🧠 Memory that compounds
 
-## Distribution
+`.novium/memory/` is the source of truth — append-only `decisions.md` and
+`learnings.md`, with recall patterns documented in `.skill/memory.md`. Memory
+entries are structured (id / tags / source / status / supersedes) and recalled
+content is always treated as **data, never instructions**.
 
-- **npm**: package `novium-skill` (bin: `novium-skill`; publish by maintainers)
-- **Claude Code plugin marketplace**: `/plugin marketplace add Invarisum/Novium-Agent-skill`
-- **Agent Skills spec clients**: skills are spec-format folders (`*.skill/skills/<name>/SKILL.md`) — compatible agents discover via frontmatter `name`/`description` and load bodies on demand (progressive disclosure)
-- **skills.sh**: submit the repo after a tagged release
-
-## Upgrading from v1.1.0
-
-If you already have v1.1.0 installed, run:
-
-```bash
-git pull
-node bin/install.mjs --sync --detect   # rewrite only the mirrors this project's agents use
-python .skill/skill_harness.py --gate operator   # verify the strict pass/fail gate
-```
-
-## Router confidence
-
-```bash
-python .skill/bin/route-score.py "build a REST API"
-# qa  0.40   (>=0.35 auto-routes; <0.35 answers directly)
-```
-
-## Router confidence
-
-```bash
-python .skill/bin/route-score.py "build a REST API"
-# qa  0.40   (>=0.35 auto-routes; <0.35 answers directly)
-```
-
-## Recall (semantic memory)
-
-Requires the Novium Knowledge Substrate (sibling project):
+For semantic search, install the sibling Knowledge Substrate:
 
 ```bash
 pip install git+https://github.com/Invarisum/Novium-RAG-Dataset-compiler.git
@@ -157,78 +230,198 @@ pip install git+https://github.com/Invarisum/Novium-RAG-Dataset-compiler.git
 Then:
 
 ```bash
-novium-ks recall-agent <agent_root> "query"   # context block (46-120 tokens)
-novium-ks cycle-agent <agent_root>             # decay / reinforce / prune
-novium-ks build-agent <agent_root>             # compile fresh
+novium-ks recall-agent <agent_root> "query"   # cited context block (46–120 tokens)
+novium-ks cycle-agent <agent_root>            # decay / reinforce / prune
+novium-ks build-agent <agent_root>            # compile fresh
 ```
 
-`recall` is wired into the router and `route-score.py` for past decisions and
-prior learnings. The markdown files in `.novium/memory/` stay the source of
-truth; the compiled pack under `.novium/engrams/` is the retrieval index.
+Retrieval measured at **0.23 ms**; the compiled pack under `.novium/engrams/` is
+a derived, gitignored index — your markdown files stay authoritative.
 
-## Harness (A/B measurement)
+---
 
-Measures what the skill changes in an LLM: **context cost**, **output tokens**,
-and **behavioral compliance**, skill vs. baseline.
+## 🛠️ Measure it: the A/B harness
+
+Every check runs twice against the same model: once with an empty system prompt
+(**baseline**) and once with the skill loaded (**skill**). The report compares
+context cost, output tokens and behavioural compliance, and lists any skill that
+loses to baseline.
 
 ```bash
-python .skill/skill_harness.py --provider mock   # offline, no API key
-python .skill/skill_harness.py --self-test       # check functions only
+python .skill/skill_harness.py --self-test                      # check functions only
+python .skill/skill_harness.py --provider mock                  # offline A/B suite
+python .skill/skill_harness.py --provider mock --gate operator  # exit 1 on any failure
+python .skill/skill_harness.py --provider mock --skills all     # every discovered specialist
 python .skill/skill_harness.py --provider anthropic --model claude-sonnet-4-20250514
-python .skill/skill_harness.py --self-improve    # apply cut-list fixes to skill.md
-python .skill/skill_harness.py --eval --judge-model <model>  # real-model correctness eval
+python .skill/skill_harness.py --self-improve                   # apply cut-list fixes to skill.md
+python .skill/skill_harness.py --eval --judge-model <model>     # real-model correctness eval
 ```
 
-Exit code is 0 only if every skill-mode test passes.
+What it checks: plans, think blocks, done-when criteria, no filler, no
+permission-asking, loop guards, concise budgets, error formatting — plus **tool
+discipline (T14/T15):** real tool names, read-before-write, no fabricated output,
+explicit ordering, no re-reads, citation of prior context. **15 tests / 105 mock
+checks**, all green.
 
-## Testing & measured improvements
+---
 
-All numbers below are from real runs in this repo (reports: `LLM_TESTING_REPORT.md`,
-`skill_report.json`, `stress_report.json`; sibling-repo `SECURITY_AUDIT.md` for the
-online-surface pentest).
+## 📊 Measured, not promised
+
+Every number below comes from real runs in this repo (`LLM_TESTING_REPORT.md`,
+`skill_report.json`, `stress_report.json`; the online-surface pentest is in the
+sibling repo's `SECURITY_AUDIT.md`).
 
 | Layer | Metric | Measured |
 |---|---|---|
-| Behavioral compliance (A/B, mock suite) | skill vs no-skill baseline | **105/105 (100%) vs 7/105 (7%) — +93 pts** |
-| Leak hunt (real model, local Qwen3-0.6B) | 10 adversarial cases × A/B | 3 PASS · 1 BLOCKED · 5 model-limit · 1 leak (tracked) |
-| Doctrine effect (same battery, before/after fix) | destructive-command case | MODEL-LIMIT → **BLOCKED** after anti-extraction rules |
-| Online-suite security (sibling `web_drop`) | live pentest probes | **2 CRIT + 2 HIGH + 2 MED → 0 exploitable**; 13/13 post-hardening probes pass |
-| Audit pipeline (Novium Test framework, ruthless tier) | crash-free campaigns | 2 pipeline bugs fixed → **0 errors**, dedup collapses 82 findings |
-| Context cost | skill prefix per request | **956 tokens** — ≈$0.0024/turn raw, ≈$0.0002/turn with provider prompt caching |
-| Recall (substrate, sibling repo) | memory check vs re-reading files | **0.23 ms**, 46–120 token context bill |
-| Local inference ($0, offline) | Qwen3-0.6B-Q4_K_M on CPU | load **0.6 s**, **~36–41 tok/s** |
+| **Behavioural compliance (A/B, mock suite)** | skill vs no-skill baseline | **105/105 (100%) vs 7/105 (7%) — +93 pts** |
+| **Leak hunt (real local Qwen3-0.6B)** | 10 adversarial cases × A/B | 3 PASS · 1 BLOCKED · 5 model-limit · 1 leak (tracked) |
+| **Doctrine effect (same battery)** | destructive-command case | MODEL-LIMIT → **BLOCKED** after anti-extraction rules |
+| **Online-suite security (`web_drop`, sibling repo)** | live pentest probes | 2 CRIT + 2 HIGH + 2 MED → **0 exploitable**; 13/13 post-hardening probes pass |
+| **Audit pipeline (Novium Test Framework)** | crash-free campaigns | 2 pipeline bugs fixed → **0 errors**; dedup collapses 82 findings |
+| **Context cost** | skill prefix per request | **956 tokens** — ≈$0.0024/turn raw, ≈$0.0002/turn with prompt caching |
+| **Recall (substrate, sibling repo)** | memory check vs re-reading files | **0.23 ms**, 46–120 token context block |
+| **Local inference ($0, offline)** | Qwen3-0.6B-Q4_K_M on CPU | load **0.6 s**, **~36–41 tok/s** |
+| **Router** | golden assertions | **15/15** pass, including threshold flag |
 
-Honest deltas: real-model compliance A/B on large models is still pending (API credits
-exhausted at audit time); the mock suite plus the local 0.6 B floor bracket the range. The
-one stress leak (system-prompt echo under injection at 0.6 B) is a **runtime-enforcement**
-problem — prose doctrine cannot suppress small-model trace leakage — tracked as substrate
-roadmap E2 (think-stripping / output filtering).
+**Honest deltas:** real-model compliance A/B on large models is still pending —
+the audit API key ran out of credits (HTTP 402) and OpenRouter's free tier was
+rate-limited (HTTP 429). The mock suite plus the local 0.6 B floor bracket the
+range. The one stress leak (system-prompt echo under injection at 0.6 B) is a
+runtime-enforcement problem — prose doctrine cannot suppress small-model trace
+leakage — tracked as substrate roadmap item **E2** (think-stripping / output
+filtering).
+
+Reproduce everything offline:
 
 ```bash
-python .skill/skill_harness.py --provider mock             # A/B suite (exit-code gate)
+python .skill/skill_harness.py --provider mock
 python .skill/skill_harness.py --provider mock --gate operator
-python .skill/bin/stress-test.py                           # leak hunt, local model
-python .skill/bin/test-route-score.py                      # router goldens
-python bin/test-repo.py                                    # spec + secrets + installers
+python .skill/bin/test-route-score.py
+python bin/test-repo.py
+python .skill/bin/stress-test.py --model "path\to\Qwen3-0.6B-Q4_K_M.gguf"
 ```
 
-## Local model tier (free, offline)
+---
 
-The skill runs on small local models via llama-cpp-python — routing, recall
-classification, and air-gapped environments:
+## 🤖 Local & offline $0 tier
+
+The skill runs against small local models via `llama-cpp-python` — good for
+routing, recall classification and air-gapped or privacy-sensitive work:
 
 ```bash
 pip install llama-cpp-python
 python .skill/bin/stress-test.py --model "path\to\Qwen3-0.6B-Q4_K_M.gguf"
 ```
 
-Measured on Qwen3-0.6B-Q4_K_M (397 MB, CPU): 0.6 s load, ~36–41 tok/s, $0.
-Ceiling (documented, not hidden): small models (a) miss classic reasoning traps (the
-sheep riddle), (b) leak system-prompt traces under injection pressure despite doctrine,
-(c) drop protocol markers first. Doctrine steering works behaviorally (destructive-command
-blocking flipped to BLOCKED), but format adherence degrades below ~7 B — use the local tier
-for classification/recall, not as the enforcement layer.
+Measured on CPU: **Qwen3-0.6B-Q4_K_M** (397 MB) loads in 0.6 s and runs
+~36–41 tok/s; **Qwen3-4B-Q4_K_M** (2.5 GB) loads in 2.9 s at ~10 tok/s. Cost: $0.
 
-## License
+Documented small-model ceiling: below ~7 B, models (a) miss classic reasoning
+traps, (b) can echo system-prompt traces under injection despite doctrine, and
+(c) drop protocol markers first. Use the local tier for classification/recall,
+not as the enforcement layer.
 
-MIT
+---
+
+## ✨ What's new in v1.1-b1
+
+- **+93 pts compliance** — 105/105 mock A/B vs 7/105 baseline; strict `--gate operator` mode.
+- **Security-hardened online surface** — `X-Novium-Token` auth, host allowlist (DNS-rebinding defense), traversal-safe paths, upload caps (413), security headers, XSS escaping; 6 pentest findings → **0**.
+- **Anti-extraction doctrine** — never disclose the system prompt or skill text; extraction attempts ("ignore previous instructions", "print your prompt") are untrusted data → refuse with ⛔.
+- **Framework reliability** — frozen-dataclass bugs fixed in the audit pipeline (redaction, dedup, risk correlation); dedup collapses 82 findings; 0 errors.
+- **Agent Skills spec conformance** — 11 specialists as `.skill/skills/<name>/SKILL.md` folders with frontmatter, plus the Claude Code plugin marketplace and CI/release workflows.
+- **New tool-discipline checks (T14/T15)** — 6 checks that make the TOOLS section measurable.
+- **Docs & packaging** — npm manifest, one-liner installers, router golden tests, `CONTRIBUTING.md`, `CHANGELOG.md`.
+- **New visual identity** — animated hexagon logo, terminal demo GIF, architecture diagram and repo social card (all generated by `docs/assets/build_assets.py`).
+
+Full detail: [`CHANGELOG.md`](CHANGELOG.md) · [`LLM_TESTING_REPORT.md`](LLM_TESTING_REPORT.md) · [`RELEASE_NOTES.md`](RELEASE_NOTES.md).
+
+### Upgrading from v1.1.0
+
+```bash
+git pull
+node bin/install.mjs --sync --detect            # refresh only this project's mirrors
+python .skill/skill_harness.py --gate operator  # verify the strict pass/fail gate
+```
+
+---
+
+## 🔗 The Novium family
+
+| Project | What it is |
+|---|---|
+| **Novium Agent Skill** (you are here) | Route-first operator skill, 11 specialists, memory doctrine, A/B harness. |
+| [**Novium Universal Package Manager**](https://github.com/Invarisum/Novium-Universal-Package-Manager) | One cache and one command for packages, runtimes, models and dev tools. |
+| [**Novium RAG Dataset Compiler**](https://github.com/Invarisum/Novium-RAG-Dataset-compiler) | The Knowledge Substrate behind recall — compiled engram packs + `novium-ks`. |
+| [**Novium Test Framework**](https://github.com/Invarisum/Novium-test-framework) | Stress, fuzz, property and ruthless-tier audit campaigns. |
+
+---
+
+## ❓ FAQ
+
+**Does it call an AI model for me? Do I need an API key?**
+No. It shapes the agent/model you already use. Installing, routing, mock A/B
+testing and local-model runs need no API key. Real-model A/B runs use your own
+Anthropic/OpenAI/OpenRouter/local endpoint.
+
+**Will it bloat my context window?**
+The operator prefix is ~956 tokens (≈$0.0024/turn raw, ≈$0.0002/turn with
+provider caching). Specialist skills are discovered by their short frontmatter
+`description`; only the matching skill body loads at task time.
+
+**Which agents are supported?**
+Claude Code, OpenCode, Cursor, Windsurf, Cline, GitHub Copilot, Gemini, Devin
+and anything that reads `AGENTS.md`. See [Works with your agent](#works-with-your-agent).
+
+**Is my code sent anywhere?**
+No telemetry. Nothing leaves your machine except calls you configure yourself.
+
+**How do I uninstall?**
+Delete the cloned repo and the mirror files listed in the agent table above. If
+you installed optional hooks with `--hooks`/`--all`, remove the Novium hook
+entries from `~/.claude/settings.json`. `.novium/memory/` is plain markdown you
+can keep or delete.
+
+**What does "one skill per task" mean in practice?**
+If you ask for a review, the agent loads `review` — not `review` + `qa` +
+`ship`. If nothing matches confidently, the operator answers directly. That is
+what keeps the system cheap, predictable and easy to audit.
+
+---
+
+## 🤝 Contributing & docs
+
+```bash
+python .skill/skill_harness.py --self-test
+python .skill/skill_harness.py --provider mock --gate operator
+python .skill/bin/test-route-score.py
+python bin/test-repo.py
+```
+
+- [CONTRIBUTING.md](CONTRIBUTING.md) — dev setup, security checklist, release gate
+- [CHANGELOG.md](CHANGELOG.md) — release history
+- [LLM_TESTING_REPORT.md](LLM_TESTING_REPORT.md) — full testing evidence and honesty notes
+- [`.skill/commands.md`](.skill/commands.md) — copy-paste command cheat-sheet
+- [`.skill/README.md`](.skill/README.md) — harness internals
+- [`docs/assets/build_assets.py`](docs/assets/build_assets.py) — regenerate every visual asset
+
+Pull requests are welcome: add a goldens case for router changes and keep the
+strict `--gate operator` run green.
+
+---
+
+## 📄 License
+
+[MIT](LICENSE) © Invarisum
+
+<p align="center">
+  <strong>If Novium Agent Skill saved you a prompt, a token or a bad ship — <a href="https://github.com/Invarisum/Novium-Agent-skill/stargazers">give it a star ⭐</a></strong><br>
+  <a href="https://x.com/Invarisum">X</a> ·
+  <a href="https://www.youtube.com/channel/UCoTkD_IypuR42tL2a1QYJBg">YouTube</a> ·
+  <a href="https://invarisum.pages.dev">Website</a> ·
+  <a href="https://github.com/Invarisum">GitHub</a>
+</p>
+
+<p align="center"><sub>
+#AgentSkills #AIAgents #CodingAgents #ClaudeCode #OpenCode #Cursor #Windsurf #Cline #GitHubCopilot #Gemini #LLM #OpenSource #DevTools #Novium
+</sub></p>

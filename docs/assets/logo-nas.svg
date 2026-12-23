@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Novium Agent Skill logo">
+  <defs>
+    <linearGradient id="ring" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8b5cf6"/>
+      <stop offset="0.5" stop-color="#6366f1"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="n" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a5b4fc"/>
+      <stop offset="0.5" stop-color="#e0f2fe"/>
+      <stop offset="1" stop-color="#67e8f9"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="10" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <g filter="url(#glow)">
+    <polygon points="256,37 446,146 446,366 256,475 66,366 66,146" fill="url(#ring)" stroke="url(#ring)" stroke-width="26" stroke-linejoin="round"/>
+  </g>
+  <polygon points="256,94 400,178 400,334 256,418 112,334 112,178" fill="#0a0f20" stroke="#38bdf8" stroke-width="6" stroke-linejoin="round"/>
+  <g filter="url(#glow)">
+    <polyline points="176,316 176,196 336,316 336,196" fill="none" stroke="#67e8f9" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
+    <polyline points="176,316 176,196 336,316 336,196" fill="none" stroke="url(#n)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g>
+    <circle cx="176" cy="316" r="20" fill="#818cf8"/><circle cx="176" cy="316" r="8" fill="#fff"/>
+    <circle cx="176" cy="196" r="20" fill="#38bdf8"/><circle cx="176" cy="196" r="8" fill="#fff"/>
+    <circle cx="336" cy="316" r="20" fill="#34d399"/><circle cx="336" cy="316" r="8" fill="#fff"/>
+    <circle cx="336" cy="196" r="20" fill="#fbbf24"/><circle cx="336" cy="196" r="8" fill="#fff"/>
+  </g>
+  <g fill="none" stroke="url(#ring)" stroke-linecap="round" opacity="0.55">
+    <circle cx="256" cy="256" r="235" stroke-width="3" stroke-dasharray="2 24"/>
+  </g>
+</svg>
