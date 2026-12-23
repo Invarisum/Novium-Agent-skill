@@ -151,7 +151,9 @@ it into any project like a dependency:
 
 ```bash
 nupm init                                  # once per project (skip if novium.json exists)
-nupm install novium_agent_skill            # skill -> .novium/skills/, mirrors + memory activated
+nupm install agent-skill                   # short name -> skill + mirrors + memory activated
+nupm install novium_agent_skill            # registry name (equivalent)
+nupm install agent-improve                 # installs agent-skill + rag dataset compiler together
 ```
 
 `nupm install` does the whole activation for you: copies the operator skill,
@@ -195,7 +197,9 @@ Inside this repo, NUPM drives the build and quality gates directly
 | `node bin/install.mjs --sync --detect` | Refresh only the mirrors this project's agents actually use |
 | `node bin/install.mjs --target <dir>` | Install the skill into another project directory |
 | `node bin/install.mjs --help` | Show usage |
-| `nupm install novium_agent_skill` | Install + activate the skill in any project via NUPM |
+| `nupm install agent-skill` | Install + activate the skill (short name) via NUPM |
+| `nupm install novium_agent_skill` | Install + activate the skill (registry name) via NUPM |
+| `nupm install agent-improve` | Install skill + rag dataset compiler together via NUPM |
 | `nupm build` / `nupm test` / `nupm lint` | Build, test and lint this repo through NUPM |
 
 **Pack map:** `core` → operator core · `design` → ceo-review, eng-review ·
