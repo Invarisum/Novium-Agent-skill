@@ -947,6 +947,10 @@ def main() -> int:
     ap.add_argument("--self-test", action="store_true")
     ap.add_argument("--sync", action="store_true")
     ap.add_argument("--detect", action="store_true")
+    ap.add_argument("--target", default=None,
+                    help="sync mirrors into this project directory (default: this skill checkout)")
+    ap.add_argument("--check", action="store_true",
+                    help="with --sync: write nothing; exit 2 if any mirror is stale")
     ap.add_argument("--cache", action="store_true", dest="prompt_cache")
     ap.add_argument("--prompt-cache-ttl", default="30m")
     ap.add_argument("--context-bill", action="store_true", dest="context_bill")
@@ -969,15 +973,22 @@ def main() -> int:
         return EXIT_OK if ok else EXIT_TEST_FAIL
 
     if args.sync:
-        root = HERE.parent
-        skill_text = load_skill_text(root, args.skill_path)
+        src_root = HERE.parent
+        dst_root = Path(args.target).resolve() if args.target else src_root
+        skill_text = load_skill_text(src_root, args.skill_path)
         issues = validate_skill(skill_text)
         errors = [m for s, m in issues if s == "error"]
         for sev, msg in issues:
             print(f"[{sev}] {msg}")
         if errors:
             return EXIT_SKILL_INVALID
-        stale = stale_mirrors(skill_text, root)
+        stale = stale_mirrors(skill_text, dst_root)
+        if args.check:
+            if stale:
+                print(f"stale mirrors ({len(stale)}): {', '.join(stale)}")
+                return EXIT_STALE_MIRRORS
+            print("mirrors up to date")
+            return EXIT_OK
         if args.detect:
             agent_map_path = HERE / "agent-map.json"
             agent_map = {}
@@ -990,23 +1001,23 @@ def main() -> int:
             found = []
             for agent, patterns in sigs.items():
                 for pat in patterns:
-                    if (root / pat).exists():
+                    if (dst_root / pat).exists():
                         found.append(agent); break
             # write only detected + universal
             written = []
-            path = root / "AGENTS.md"
+            path = dst_root / "AGENTS.md"
             path.write_text(render_mirror("copy", skill_text), encoding="utf-8"); written.append("AGENTS.md")
             agent_specific = agent_map.get("agent_specific", {})
             for agent in found:
                 for rel, spec in agent_specific.get(agent, {}).items():
-                    p = root / rel; p.parent.mkdir(parents=True, exist_ok=True)
+                    p = dst_root / rel; p.parent.mkdir(parents=True, exist_ok=True)
                     if spec.get("kind") == "import":
                         p.write_text(spec.get("line", "@AGENTS.md") + "\n", encoding="utf-8")
                     else:
                         p.write_text(render_mirror(spec.get("kind", "copy"), skill_text), encoding="utf-8")
                     written.append(rel)
         else:
-            written = sync_mirrors(skill_text, root)
+            written = sync_mirrors(skill_text, dst_root)
         print(f"✓ synced {len(written)} mirrors: {', '.join(written)}")
         if args.prompt_cache:
             artifacts = prompt_cache_artifacts(count_tokens(skill_text), args.prompt_cache_ttl, root)

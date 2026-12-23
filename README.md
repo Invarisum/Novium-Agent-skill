@@ -143,6 +143,38 @@ Both installers clone the repo to `~/.novium/agent-skill` and run
 `node bin/install.mjs --all`. Prefer a manual clone? Use the
 [30-second win](#-30-second-win) above.
 
+### Novium Package Manager (NUPM)
+
+Already use [NUPM](https://github.com/Invarisum/Novium-Universal-Package-Manager)?
+The skill ships in its bundled offline registry, so no clone is needed - install
+it into any project like a dependency:
+
+```bash
+nupm init                                  # once per project (skip if novium.json exists)
+nupm install novium_agent_skill            # skill -> .novium/skills/, mirrors + memory activated
+```
+
+`nupm install` does the whole activation for you: copies the operator skill,
+router and 11 specialists to `.novium/skills/novium_agent_skill/`, materializes
+`.skill/` in your project and writes the native auto-load files (`AGENTS.md`,
+`CLAUDE.md`, `.cursor/rules/operator.mdc`, `.windsurfrules`, `.clinerules`, ...)
+plus the `.novium/memory/` store. Re-run it any time to refresh; your memory
+files are kept.
+
+Inside this repo, NUPM drives the build and quality gates directly
+(`ecosystem.nupm` tasks in `novium.json`):
+
+| NUPM command | Runs | What you get |
+|---|---|---|
+| `nupm build` (or `nupm b`) | `node bin/install.mjs --all` | Syncs mirrors from `skill.md`, sets up memory, installs optional hooks |
+| `nupm test` (or `nupm t`) | `node bin/run-tests.mjs` | Self-test, 105/105 mock A/B gate, router goldens, repo checks |
+| `nupm lint` | `node bin/lint.mjs` | Manifest JSON, 11-skill layout, fresh mirrors, NUPM task wiring |
+| `nupm install` in a project | `ecosystem.nupm.install` | Activates the skill via `install.mjs --target <project>` |
+
+> First `nupm build` / `nupm test` run asks once to trust the declared task
+> (NUPM's task-trust gate). Non-interactive shells: pass `--yes` or set
+> `NOVIUM_TASK_POLICY=always`. Requires Node 18+ and Python 3.10+.
+
 ### Claude Code plugin marketplace
 
 ```text
@@ -161,7 +193,10 @@ Both installers clone the repo to `~/.novium/agent-skill` and run
 | `node bin/install.mjs --all` | Every pack, every specialist, hooks and memory |
 | `node bin/install.mjs --hooks` | Register optional guard reminders in `~/.claude/settings.json` |
 | `node bin/install.mjs --sync --detect` | Refresh only the mirrors this project's agents actually use |
+| `node bin/install.mjs --target <dir>` | Install the skill into another project directory |
 | `node bin/install.mjs --help` | Show usage |
+| `nupm install novium_agent_skill` | Install + activate the skill in any project via NUPM |
+| `nupm build` / `nupm test` / `nupm lint` | Build, test and lint this repo through NUPM |
 
 **Pack map:** `core` → operator core · `design` → ceo-review, eng-review ·
 `release` → ship, review · `ops` → qa · `dev-tools` → plan, delegate ·
@@ -169,7 +204,8 @@ Both installers clone the repo to `~/.novium/agent-skill` and run
 
 **Distribution:** Agent Skills spec folders (`.skill/skills/<name>/SKILL.md` with
 `name` + `description` frontmatter) work in any spec-compatible client; a
-`novium-skill` npm package manifest is included in `package.json`.
+`novium-skill` npm package manifest is included in `package.json`; NUPM package
+`novium_agent_skill` `1.1-b1` ships in NUPM's bundled registry.
 
 ---
 

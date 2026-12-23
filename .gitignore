@@ -37,8 +37,12 @@ npm-debug.log*
 # Windows
 desktop.ini
 
-# Agent state (memory is intentional, but runtime lockfiles are not)
+# Agent state (memory is tracked; runtime lockfiles and NUPM state are not)
+.novium/*
+!.novium/memory/
 .novium/memory/*.lock
+.novium/task-trust.json
+.novium/installed.json
 
 # compiled engram substrate (derived from .novium/memory - auto-refreshed by recall)
 .novium/engrams/
@@ -47,3 +51,4 @@ desktop.ini
 # transient session state + machine-local build config
 .novium/context/
 .novium-cdeps.json
+novium.lock.json

@@ -46,6 +46,23 @@ jobs:
           python .skill/skill_harness.py --sync --detect
           git diff --exit-code
 
+      - name: Package lint (manifests, skills, mirrors, NUPM tasks)
+        run: node bin/lint.mjs
+
+      - name: Target install smoke (node bin/install.mjs --target)
+        run: |
+          tmp="$(mktemp -d)"
+          node bin/install.mjs --target "$tmp"
+          test -f "$tmp/AGENTS.md"
+          test -f "$tmp/CLAUDE.md"
+          test -f "$tmp/.cursor/rules/operator.mdc"
+          test -f "$tmp/.opencode/skills/operator/SKILL.md"
+          test -f "$tmp/.skill/skill.md"
+          test -f "$tmp/.skill/bin/route-score.py"
+          test -f "$tmp/.novium/memory/index.md"
+          test "$(find "$tmp/.skill/skills" -name SKILL.md | wc -l)" -eq 11
+          (cd "$tmp" && python .skill/bin/route-score.py "review my diff before merging")
+
       - name: JSON lint
         run: >-
           python -c "import json; [json.load(open(f, encoding='utf-8')) for f in
