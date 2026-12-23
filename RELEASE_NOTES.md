@@ -34,6 +34,12 @@ in one command, verified offline.
   (`.skill/skills/<name>/SKILL.md`), Claude Code plugin marketplace manifest,
   npm package manifest (`novium-skill`), one-line installers for Linux/macOS and
   Windows, CI and release workflows.
+- **NUPM support** — `nupm install novium_agent_skill` installs the package from
+  NUPM's bundled offline registry into `.novium/skills/` and activates it in the
+  consuming project (`.skill/`, agent mirrors, `.novium/memory/`). Inside the
+  repo, `nupm build`, `nupm test` and `nupm lint` run the declared
+  `ecosystem.nupm` tasks; `node bin/install.mjs --target <dir>` installs into
+  any project; `node bin/run-tests.mjs` is the cross-platform test entry point.
 - **New visual identity** — animated hexagon logo, terminal demo GIF, architecture
   diagram and repo social card in `docs/assets/`, regenerated offline by
   `docs/assets/build_assets.py`.
@@ -44,8 +50,19 @@ in one command, verified offline.
 git clone https://github.com/Invarisum/Novium-Agent-skill.git
 cd Novium-Agent-skill
 node bin/install.mjs --all
-python .skill/skill_harness.py --provider mock    # 105/105
+node bin/run-tests.mjs                            # self-test + 105/105 mock gate + repo checks
 ```
+
+Or install into any existing project with NUPM (no clone):
+
+```bash
+nupm init
+nupm install novium_agent_skill
+```
+
+Inside the repo, NUPM drives build, test and lint: `nupm build`, `nupm test`,
+`nupm lint` (first run asks once to trust the declared task; pass `--yes` in
+non-interactive shells).
 
 Linux/macOS: `curl -fsSL https://raw.githubusercontent.com/Invarisum/Novium-Agent-skill/main/install.sh | bash`
 Windows: `iwr -useb https://raw.githubusercontent.com/Invarisum/Novium-Agent-skill/main/install.ps1 | iex`

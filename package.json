@@ -8,8 +8,10 @@
     "novium-skill": "./bin/install.mjs"
   },
   "scripts": {
-    "test": "python .skill/skill_harness.py --self-test && python .skill/skill_harness.py --provider mock && python .skill/bin/test-route-score.py && python bin/test-repo.py",
-    "sync": "python .skill/skill_harness.py --sync --detect"
+    "test": "node bin/run-tests.mjs",
+    "sync": "node bin/install.mjs --sync --detect",
+    "build": "node bin/install.mjs --all",
+    "lint": "node bin/lint.mjs"
   },
   "files": [
     "bin",
