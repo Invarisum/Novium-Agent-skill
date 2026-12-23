@@ -9,7 +9,14 @@ permissions:
 
 jobs:
   checks:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v7
 
@@ -52,7 +59,12 @@ jobs:
       - name: Target install smoke (node bin/install.mjs --target)
         run: |
           tmp="$(mktemp -d)"
-          node bin/install.mjs --target "$tmp"
+          if command -v cygpath >/dev/null 2>&1; then
+            target="$(cygpath -m "$tmp")"
+          else
+            target="$tmp"
+          fi
+          node bin/install.mjs --target "$target"
           test -f "$tmp/AGENTS.md"
           test -f "$tmp/CLAUDE.md"
           test -f "$tmp/.cursor/rules/operator.mdc"
