@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://github.com/Invarisum/Novium-Agent-skill/actions/workflows/ci.yml"><img src="https://github.com/Invarisum/Novium-Agent-skill/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-v1.1--b1-6366f1.svg" alt="Version v1.1-b1"></a>
+  <a href="https://github.com/Invarisum/Novium-Agent-skill/releases/tag/v1.1.0-b2"><img src="https://img.shields.io/badge/version-v1.1.0-b2-6366f1.svg" alt="Version v1.1.0-b2"></a>
   <a href="#-whats-inside"><img src="https://img.shields.io/badge/skills-11%20specialists-22d3ee.svg" alt="11 specialist skills"></a>
   <a href="#works-with-your-agent"><img src="https://img.shields.io/badge/agents-8%2B-8b5cf6.svg" alt="8+ agents"></a>
   <a href="LLM_TESTING_REPORT.md"><img src="https://img.shields.io/badge/mock%20A%2FB-105%2F105-34d399.svg" alt="Mock A/B 105/105"></a>
@@ -27,7 +27,7 @@ route-first operator skill, 11 specialist skills, cited project memory and a
 measurable A/B harness into the coding agents you already use — in one command,
 with **no API key needed** to install, verify or run it.
 
-> **v1.1-b1 — the measurable release.** **105/105** mock A/B checks pass vs
+> **v1.1.0-b2 - the measurable release.** **105/105** mock A/B checks pass vs
 > **7/105** for a bare agent (**+93 pts**), the online surface is security-hardened,
 > and the whole system runs offline on a local model for **$0**. See
 > [What's new](#-whats-new-in-v11-b1).
@@ -359,7 +359,7 @@ not as the enforcement layer.
 
 ---
 
-## ✨ What's new in v1.1-b1
+## ✨ What's new in v1.1.0-b2
 
 - **+93 pts compliance** — 105/105 mock A/B vs 7/105 baseline; strict `--gate operator` mode.
 - **Security-hardened online surface** — `X-Novium-Token` auth, host allowlist (DNS-rebinding defense), traversal-safe paths, upload caps (413), security headers, XSS escaping; 6 pentest findings → **0**.
