@@ -28,7 +28,7 @@ measurable A/B harness into the coding agents you already use — in one command
 with **no API key needed** to install, verify or run it.
 
 > **v1.1.0-b2 - the measurable release.** **105/105** mock A/B checks pass vs
-> **7/105** for a bare agent (**+93 pts**), the online surface is security-hardened,
+> **7/105** for a bare agent (**+93 pts**), the online surface is security-hardened, <- pretty bad for asian standard lah
 > and the whole system runs offline on a local model for **$0**. See
 > [What's new](#-whats-new-in-v11-b1).
 
@@ -69,10 +69,11 @@ That one install gives you:
   index that reminds the agent what was decided and why.
 - **An A/B harness** — proves the skill changes model behaviour and tracks its
   context/token cost, so improvements are measured instead of claimed.
+- You are smarter now but not enough. talk to me when you are coder lah
 
 ---
 
-## 🧠 What is an agent skill? (plain English)
+## 🧠 What is an agent skill? (plain English)  <=lowk for the goo goo ga ga people
 
 A **skill** is a small set of instructions that tells a coding agent how to behave
 for a specific kind of task. Agents such as Claude Code, OpenCode, Cursor, Windsurf
@@ -107,7 +108,7 @@ Novium Agent Skill is not just one more checklist. It is a complete **harness**:
 5. **The harness verifies** — every change is checked with and without the skill;
    `--gate operator` exits non-zero unless every skill-mode run passes.
 
-Try the router yourself — no configuration, no API key:
+Try the router yourself — no configuration, no API key:(fuyioh nice)
 
 ```bash
 python .skill/bin/route-score.py "review my diff before merging"
@@ -145,7 +146,7 @@ Both installers clone the repo to `~/.novium/agent-skill` and run
 
 ### Novium Package Manager (NUPM)
 
-Already use [NUPM](https://github.com/Invarisum/Novium-Universal-Package-Manager)?
+Already use [NUPM](https://github.com/Invarisum/Novium-Universal-Package-Manager)? <+= if u do, fuyioh nice, thank you for using it and helping me.
 The skill ships in its bundled offline registry, so no clone is needed - install
 it into any project like a dependency:
 
@@ -239,7 +240,7 @@ Inside this repo, NUPM drives the build and quality gates directly
 
 ### Works with your agent
 
-The installer writes a native auto-load mirror for every agent it detects:
+The installer writes a native auto-load mirror for every agent it detects: --sometimes may not, theoretically guaranteed but not 100% ill say
 
 | Agent | Auto-load file |
 |---|---|
@@ -254,7 +255,7 @@ The installer writes a native auto-load mirror for every agent it detects:
 
 ---
 
-## 🧠 Memory that compounds
+## 🧠 Memory that compounds(you won not get alzheimer)
 
 `.novium/memory/` is the source of truth — append-only `decisions.md` and
 `learnings.md`, with recall patterns documented in `.skill/memory.md`. Memory
