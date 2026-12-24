@@ -1,4 +1,8 @@
-# Release Notes — Novium Agent Skill v1.1-b1
+# Release Notes - Novium Agent Skill v1.1-b1
+
+<!-- beta today, legend tomorrow lah -->
+
+> *(shipped on time, mostly. don't check the commit timestamps)*
 
 **Release date: 2026-12-23** · Post-ship beta after `v1.1.0`
 **Base:** the operator skill system (router, memory doctrine, context bill, 8-agent sync)
