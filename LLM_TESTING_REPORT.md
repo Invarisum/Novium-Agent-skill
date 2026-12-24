@@ -3,6 +3,10 @@
 **Date:** 2026-12-23 · **Version:** v1.1-b1 (renamed from v1.2.0-dev; tag `v1.1-b1`) · **Repo:** Novium-Agent-skill @ this commit
 **Verdict:** framework green · stress battery run · **1 leak found (MEDIUM, fixed-by-doctrine recommended)** · no secrets leaked anywhere
 
+<!-- yes it is a real report. no the numbers are not decorative -->
+
+> *(105/105 mock, and the one leak is listed right there. honesty policy lah)*
+
 ## 1. Environment & method
 
 | layer | what | tool |

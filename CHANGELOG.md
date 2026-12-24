@@ -1,5 +1,7 @@
 # Changelog
 
+<!-- release history, with receipts. unlike your commit messages that just say "fix stuff" -->
+
 ## [1.1-b1] - beta (post v1.1.0 ship)
 
 ### Added
