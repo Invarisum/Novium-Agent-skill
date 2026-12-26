@@ -1,0 +1,27 @@
+{
+  "name": "novium_agent_skill",
+  "version": "1.3.0",
+  "description": "Novium Operator Skill - universal agent harness",
+  "type": "skill",
+  "download": {
+    "url": "https://novium.example.com/novium-agent-skill",
+    "format": "tgz",
+    "extract": true
+  },
+  "cache": {
+    "manifest": ".novium/installed.json",
+    "root": ".novium/cache",
+    "shared": true,
+    "kinds": ["skill", "dataset"],
+    "unified_with": "novium_dataset_compiler"
+  },
+  "artifacts": {
+    "cli": "bin/install.mjs",
+    "tests": "bin/run-tests.mjs",
+    "lint": "bin/lint.mjs"
+  },
+  "ecosystem": {
+    "workspace": "..\\novium.workspace.json",
+    "role": "agent-skill"
+  }
+}

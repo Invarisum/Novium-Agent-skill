@@ -47,6 +47,16 @@
       "contract": "compile_agent / recall / --outcome / --cycle; memory layout .novium/memory + .skill",
       "bidirectional": true,
       "improves_with": "agent-improve"
+    },
+    "bundles": {
+      "with-rag-compiler": {
+        "description": "Install this agent skill together with the Novium RAG dataset compiler",
+        "compiler": "../Novium Dataset compiler",
+        "module": "rag_engine",
+        "bridge": "agent_bridge",
+        "compile_on_install": true,
+        "memory_layout": ".novium/memory + .skill"
+      }
     }
   }
 }
